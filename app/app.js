@@ -1,5 +1,9 @@
 import { collectAccount, computeSignals, scoreAccount } from "./signals.js";
 
+// Try to load a key baked in by serve.mjs (local dev) or the Pages deployment workflow.
+let BAKED_KEY = "";
+try { ({ ANTHROPIC_KEY: BAKED_KEY } = await import("./config.js")); } catch {}
+
 // Plain-language name, how to show a value, and how to undo the logarithm used by the model.
 const pct = (x) => `${Math.round(100 * x)}%`;
 const num = (x) => (x >= 100 ? Math.round(x).toLocaleString("en") : x >= 10 ? x.toFixed(0) : x.toFixed(1));
@@ -245,6 +249,13 @@ function renderAISection(aiResult) {
   }
   let storedKey = "";
   try { storedKey = localStorage.getItem("anthropic_key") ?? ""; } catch {}
+  const keyInput = BAKED_KEY
+    ? `<button id="ai-run-btn" style="margin-top:4px">Run AI analysis</button>`
+    : `<p class="mute" style="margin:0 0 8px;font-size:.85rem">The 3 bottom signals need an LLM to judge. Enter your Anthropic API key to run the full analysis. The key is sent only to Anthropic&rsquo;s API and stored only in this browser.</p>
+       <div class="ai-key-row">
+         <input type="password" id="ai-key" placeholder="sk-ant-…" value="${esc(storedKey)}" autocomplete="off" spellcheck="false">
+         <button id="ai-run-btn">Run AI analysis</button>
+       </div>`;
   el.innerHTML = `<div class="ai-card">
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
       <div class="breakdown-title" style="margin:0">AI Text Signals</div>
@@ -255,11 +266,7 @@ function renderAISection(aiResult) {
       ${AI_LLM.map(k => aiSigRow(k, -1)).join("")}
     </div>
     <div class="ai-llm-section">
-      <p class="mute" style="margin:0 0 8px;font-size:.85rem">The 3 bottom signals need an LLM to judge. Enter your Anthropic API key to run the full analysis. The key is sent only to Anthropic&rsquo;s API and stored only in this browser.</p>
-      <div class="ai-key-row">
-        <input type="password" id="ai-key" placeholder="sk-ant-…" value="${esc(storedKey)}" autocomplete="off" spellcheck="false">
-        <button id="ai-run-btn">Run AI analysis</button>
-      </div>
+      ${keyInput}
       <div id="ai-status"></div>
     </div>
   </div>`;
@@ -267,7 +274,7 @@ function renderAISection(aiResult) {
 }
 
 async function runAIAnalysis(postTexts) {
-  const apiKey = ($("ai-key")?.value ?? "").trim();
+  const apiKey = BAKED_KEY || ($("ai-key")?.value ?? "").trim();
   if (!apiKey) {
     $("ai-status").innerHTML = `<p class="err" style="margin:4px 0 0;font-size:.88rem">Enter an API key first.</p>`;
     return;

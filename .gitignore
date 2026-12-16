@@ -4,6 +4,8 @@ data/
 notes/
 # Bluesky credentials (never commit)
 .env
+# API key injected at serve/deploy time (never commit)
+app/config.js
 # Editor and system files
 .idea/
 node_modules/
