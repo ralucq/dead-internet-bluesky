@@ -133,8 +133,8 @@ function render(profile, items, graph, res) {
     <div class="card-col card-col-right">
       <div class="breakdown-title">Signal breakdown</div>
       <div class="breakdown">${breakdown(res)}</div>
+      <div class="card-ai" id="ai-out"></div>
     </div>
-    <div class="card-ai" id="ai-out"></div>
   </div>`;
 }
 
