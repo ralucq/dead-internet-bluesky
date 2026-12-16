@@ -157,9 +157,12 @@ $("f").addEventListener("submit", async (e) => {
   if (!actor) return;
   $("go").disabled = true;
   $("out").innerHTML = '<div class="card mute">Reading the account&hellip;</div>';
+  const aiOut = $("ai-out");
+  if (aiOut) aiOut.innerHTML = "";
   try {
     const { profile, items, graph } = await collectAccount(actor);
     render(profile, items, graph, scoreAccount(model, computeSignals(profile, items, graph)));
+    renderAISection(computeAITextSignals(items));
   } catch (err) {
     const msg = err.message === "rate" ? "Bluesky is asking for a pause (too many requests). Try again in a minute."
       : err.message === "network" ? "Could not reach Bluesky. Check your connection."
@@ -167,3 +170,198 @@ $("f").addEventListener("submit", async (e) => {
     $("out").innerHTML = `<div class="card err">${msg}</div>`;
   } finally { $("go").disabled = false; }
 });
+
+// ---- AI text signals ----
+
+function computeAITextSignals(items) {
+  const eligible = items
+    .filter(p => p.k === "post" && typeof p.x === "string" && p.x.length >= 80)
+    .sort((a, b) => b.x.length - a.x.length)
+    .slice(0, 5);
+  if (!eligible.length) return { postsAnalyzed: 0, postTexts: [], signals: null };
+  const postTexts = eligible.map(p => p.x);
+  const TRANS = /\b(furthermore|moreover|additionally|in conclusion|it is worth noting|it's worth noting|it's important to|to summarize|let's explore|it's crucial to|first and foremost|last but not least)\b/i;
+  const VOCAB = /\b(delve|delves|delved|delving|nuanced|multifaceted|holistic|robust|comprehensive|leverage|leveraging|leveraged|foster|fostering|pivotal|tapestry|realm|embark|underscores|underscore)\b/i;
+  const BAIT  = /\b(what do you think|let me know|share your thoughts|drop a comment|feel free to|i'?d love to hear|thoughts\?)\b/i;
+  const META  = /\b(in this post|let me explain|today i'?(?:ll| will)|here'?s a breakdown|in this thread|this post (?:will|is about))\b/i;
+  function uniformSentenceLength(text) {
+    const sents = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 10);
+    if (sents.length < 3) return 0;
+    const lens = sents.map(s => s.length);
+    const m = lens.reduce((a, b) => a + b, 0) / lens.length;
+    if (!m) return 0;
+    const cv = Math.sqrt(lens.reduce((a, b) => a + (b - m) ** 2, 0) / lens.length) / m;
+    return cv < 0.25 ? 1 : 0;
+  }
+  const perPost = postTexts.map(t => ({
+    formulaic_transitions:   TRANS.test(t) ? 1 : 0,
+    ai_vocabulary:           VOCAB.test(t) ? 1 : 0,
+    engagement_bait:         BAIT.test(t) ? 1 : 0,
+    meta_commentary:         META.test(t) ? 1 : 0,
+    uniform_sentence_length: uniformSentenceLength(t),
+  }));
+  const avg = k => perPost.reduce((s, p) => s + p[k], 0) / perPost.length;
+  return {
+    postsAnalyzed: postTexts.length,
+    postTexts,
+    signals: {
+      formulaic_transitions:   avg("formulaic_transitions"),
+      ai_vocabulary:           avg("ai_vocabulary"),
+      engagement_bait:         avg("engagement_bait"),
+      meta_commentary:         avg("meta_commentary"),
+      uniform_sentence_length: avg("uniform_sentence_length"),
+    },
+  };
+}
+
+const AI_LABELS = {
+  formulaic_transitions:   "Formulaic transitions",
+  ai_vocabulary:           "AI-characteristic vocabulary",
+  engagement_bait:         "Engagement bait at end",
+  meta_commentary:         "Meta-commentary on the post",
+  uniform_sentence_length: "Uniformly long sentences",
+  no_informal_markers:     "Formal style, no personal details",
+  essay_structure:         "Essay structure in a social post",
+  both_sides_framing:      "“Both sides” framing, no opinion",
+};
+const AI_RULE = ["formulaic_transitions","ai_vocabulary","engagement_bait","meta_commentary","uniform_sentence_length"];
+const AI_LLM  = ["no_informal_markers","essay_structure","both_sides_framing"];
+const AI_ALL  = [...AI_RULE, ...AI_LLM];
+
+function aiSigRow(sigKey, val) {
+  const cls  = val < 0 ? "ai-dot-na" : val >= 0.5 ? "ai-dot-warn" : val >= 0.2 ? "ai-dot-mid" : "ai-dot-ok";
+  const note = val < 0 ? ` <span class="ai-sig-na">not yet checked</span>`
+             : val >= 0.2 ? ` <span class="ai-sig-flag">detected</span>` : "";
+  return `<div class="ai-sig-row" id="ai-sig-${sigKey}"><span class="ai-dot ${cls}"></span><span>${esc(AI_LABELS[sigKey])}${note}</span></div>`;
+}
+
+function renderAISection(aiResult) {
+  const el = $("ai-out");
+  if (!el) return;
+  const { postsAnalyzed, postTexts, signals } = aiResult;
+  if (!postsAnalyzed) {
+    el.innerHTML = `<div class="ai-card"><p class="mute" style="margin:0;font-size:.9rem">No posts long enough for AI text analysis (at least one post of 80+ characters is needed).</p></div>`;
+    return;
+  }
+  let storedKey = "";
+  try { storedKey = localStorage.getItem("anthropic_key") ?? ""; } catch {}
+  el.innerHTML = `<div class="ai-card">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
+      <div class="breakdown-title" style="margin:0">AI Text Signals</div>
+      <span class="mute" style="font-size:.82rem">${postsAnalyzed} post${postsAnalyzed !== 1 ? "s" : ""} sampled</span>
+    </div>
+    <div class="ai-sigs">
+      ${AI_RULE.map(k => aiSigRow(k, signals[k] ?? 0)).join("")}
+      ${AI_LLM.map(k => aiSigRow(k, -1)).join("")}
+    </div>
+    <div class="ai-llm-section">
+      <p class="mute" style="margin:0 0 8px;font-size:.85rem">The 3 bottom signals need an LLM to judge. Enter your Anthropic API key to run the full analysis. The key is sent only to Anthropic&rsquo;s API and stored only in this browser.</p>
+      <div class="ai-key-row">
+        <input type="password" id="ai-key" placeholder="sk-ant-…" value="${esc(storedKey)}" autocomplete="off" spellcheck="false">
+        <button id="ai-run-btn">Run AI analysis</button>
+      </div>
+      <div id="ai-status"></div>
+    </div>
+  </div>`;
+  $("ai-run-btn").addEventListener("click", () => runAIAnalysis(postTexts));
+}
+
+async function runAIAnalysis(postTexts) {
+  const apiKey = ($("ai-key")?.value ?? "").trim();
+  if (!apiKey) {
+    $("ai-status").innerHTML = `<p class="err" style="margin:4px 0 0;font-size:.88rem">Enter an API key first.</p>`;
+    return;
+  }
+  try { localStorage.setItem("anthropic_key", apiKey); } catch {}
+  $("ai-run-btn").disabled = true;
+  $("ai-status").innerHTML = `<p class="mute" style="margin:4px 0 0;font-size:.88rem">Analyzing&hellip;</p>`;
+  try {
+    const postScores = await callAIAnalysis(apiKey, postTexts);
+    const scored = postScores.filter(s => !s.skip);
+    if (!scored.length) {
+      $("ai-status").innerHTML = `<p class="mute" style="margin:4px 0 0;font-size:.88rem">All sampled posts were non-English and were skipped.</p>`;
+      $("ai-run-btn").disabled = false;
+      return;
+    }
+    const avg = k => scored.reduce((s, p) => s + (p.signals?.[k] ?? 0), 0) / scored.length;
+    for (const k of AI_ALL) {
+      const row = $(`ai-sig-${k}`);
+      if (row) row.outerHTML = aiSigRow(k, avg(k));
+    }
+    const prob   = scored.reduce((s, p) => s + (p.ai_probability ?? 0), 0) / scored.length;
+    const pct    = (prob / 10 * 100).toFixed(1);
+    const verdict = prob >= 7 ? "Likely AI-generated" : prob >= 4 ? "Ambiguous" : "Likely human-written";
+    $("ai-status").innerHTML = `<div style="margin-top:12px">
+      <div style="font-size:.88rem;font-weight:600">${esc(verdict)} &mdash; ${prob.toFixed(1)}&thinsp;/&thinsp;10</div>
+      <div class="ai-prob-bar"><div class="ai-prob-marker" style="left:${pct}%"></div></div>
+      <p class="mute" style="margin:2px 0 0;font-size:.8rem">0&thinsp;=&thinsp;clearly human, 10&thinsp;=&thinsp;clearly AI-generated. Averaged across ${scored.length} post${scored.length !== 1 ? "s" : ""}.</p>
+    </div>`;
+  } catch (e) {
+    $("ai-status").innerHTML = `<p class="err" style="margin:4px 0 0;font-size:.88rem">${esc(e.message)}</p>`;
+    $("ai-run-btn").disabled = false;
+  }
+}
+
+async function callAIAnalysis(apiKey, postTexts) {
+  const blocks = postTexts.map((t, i) => `POST ${i + 1}:\n---\n${t}\n---`).join("\n\n");
+  const prompt = `Analyze each of the following ${postTexts.length} social media post(s) for signs of AI generation.
+
+Return ONLY a JSON array — one object per post, in the same order:
+{"skip":false,"language":"en","signals":{"formulaic_transitions":0,"ai_vocabulary":0,"engagement_bait":0,"no_informal_markers":0,"essay_structure":0,"meta_commentary":0,"both_sides_framing":0,"uniform_sentence_length":0},"ai_probability":2}
+
+Rules:
+- If not English: "skip":true, "language":"XX", all signals 0, ai_probability 0
+- Each signal: 0 (absent) or 1 (present)
+- ai_probability: integer 0–10
+
+Signals:
+1. formulaic_transitions: furthermore/moreover/additionally/in conclusion/it is worth noting/to summarize
+2. ai_vocabulary: delve/nuanced/multifaceted/holistic/comprehensive/leverage/foster/pivotal/tapestry
+3. engagement_bait: ends with "what do you think?" / "let me know" / "share your thoughts"
+4. no_informal_markers: no typos, contractions, slang or personal anecdotes — too formal for social media
+5. essay_structure: intro/body/conclusion structure inappropriate for a casual social post
+6. meta_commentary: "In this post..." / "Let me explain..." / "Today I'll discuss..."
+7. both_sides_framing: "both sides" framing with no personal opinion expressed
+8. uniform_sentence_length: all sentences roughly same length, no short punchy phrases
+
+${blocks}`;
+  let r;
+  try {
+    r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "x-api-key":         apiKey,
+        "anthropic-version": "2023-06-01",
+        "content-type":      "application/json",
+      },
+      body: JSON.stringify({
+        model:         "claude-haiku-5-5",
+        max_tokens:    1024,
+        thinking:      { type: "disabled" },
+        output_config: { effort: "medium" },
+        messages:      [{ role: "user", content: prompt }],
+      }),
+    });
+  } catch {
+    throw new Error("Could not reach Anthropic’s API. If you see a CORS error in the browser console, the app needs to be served over a proxy.");
+  }
+  if (r.status === 401) throw new Error("Invalid API key. Check it and try again.");
+  if (r.status === 429) throw new Error("Rate limited. Wait a moment and try again.");
+  if (!r.ok) {
+    let detail = "";
+    try { detail = (await r.json()).error?.message ?? ""; } catch {}
+    throw new Error(`API error ${r.status}${detail ? ": " + detail : ""}.`);
+  }
+  const data = await r.json();
+  if (data.stop_reason === "refusal") throw new Error("The model declined to analyze this content.");
+  const text = data.content?.find(b => b.type === "text")?.text ?? "";
+  let parsed;
+  try { parsed = JSON.parse(text.trim()); }
+  catch {
+    const m = text.match(/\[[\s\S]*\]/);
+    if (!m) throw new Error("Could not parse the model response. Try again.");
+    parsed = JSON.parse(m[0]);
+  }
+  if (!Array.isArray(parsed)) throw new Error("Unexpected response format. Try again.");
+  return parsed;
+}
