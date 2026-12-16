@@ -25,7 +25,7 @@ jobs:
       - name: Inject API key into config.js
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: printf 'export const ANTHROPIC_KEY = "%s";\n' "${ANTHROPIC_API_KEY:-}" > app/config.js
+        run: node -e "require('fs').writeFileSync('app/config.js','export const ANTHROPIC_KEY = '+JSON.stringify(process.env.ANTHROPIC_API_KEY||'')+';\\n')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
