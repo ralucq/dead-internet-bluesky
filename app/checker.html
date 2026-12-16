@@ -74,7 +74,7 @@ ul.r li:first-child{border-top:0}
 details{margin-top:18px}summary{cursor:pointer;font-weight:600}
 footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 a{color:var(--accent)}
-.ai-card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:20px 20px 16px}
+.card-ai{grid-column:1/-1;padding:16px 20px;border-top:1px solid var(--line)}
 .ai-sigs{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:12px 0 0}
 @media(max-width:560px){.ai-sigs{grid-template-columns:1fr}}
 .ai-sig-row{display:flex;align-items:flex-start;gap:7px;font-size:.88rem}
@@ -111,7 +111,6 @@ a{color:var(--accent)}
     <button id="go">Check</button>
   </form>
   <div id="out" aria-live="polite"></div>
-  <div id="ai-out"></div>
   <details>
     <summary>How this works, and what it cannot tell you</summary>
     <p class="mute">The page reads the account's public profile, its latest 100 posts, replies and reposts, and up to 100 followers and 100 followed accounts. It turns them into 37 measurements (timing, repetition, replies, followers and so on) and compares them with 598 accounts that call themselves bots and 580 ordinary accounts. Everything is computed in your browser. Nothing is stored and nothing is sent anywhere except to Bluesky's public API.</p>

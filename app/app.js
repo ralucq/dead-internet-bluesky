@@ -134,6 +134,7 @@ function render(profile, items, graph, res) {
       <div class="breakdown-title">Signal breakdown</div>
       <div class="breakdown">${breakdown(res)}</div>
     </div>
+    <div class="card-ai" id="ai-out"></div>
   </div>`;
 }
 
@@ -161,8 +162,6 @@ $("f").addEventListener("submit", async (e) => {
   if (!actor) return;
   $("go").disabled = true;
   $("out").innerHTML = '<div class="card mute">Reading the account&hellip;</div>';
-  const aiOut = $("ai-out");
-  if (aiOut) aiOut.innerHTML = "";
   try {
     const { profile, items, graph } = await collectAccount(actor);
     render(profile, items, graph, scoreAccount(model, computeSignals(profile, items, graph)));
@@ -244,7 +243,7 @@ function renderAISection(aiResult) {
   if (!el) return;
   const { postsAnalyzed, postTexts, signals } = aiResult;
   if (!postsAnalyzed) {
-    el.innerHTML = `<div class="ai-card"><p class="mute" style="margin:0;font-size:.9rem">No posts long enough for AI text analysis (at least one post of 80+ characters is needed).</p></div>`;
+    el.innerHTML = `<p class="mute" style="margin:0;font-size:.9rem">No posts long enough for AI text analysis (at least one post of 80+ characters is needed).</p>`;
     return;
   }
   let storedKey = "";
@@ -256,7 +255,7 @@ function renderAISection(aiResult) {
          <input type="password" id="ai-key" placeholder="sk-ant-…" value="${esc(storedKey)}" autocomplete="off" spellcheck="false">
          <button id="ai-run-btn">Run AI analysis</button>
        </div>`;
-  el.innerHTML = `<div class="ai-card">
+  el.innerHTML = `
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
       <div class="breakdown-title" style="margin:0">AI Text Signals</div>
       <span class="mute" style="font-size:.82rem">${postsAnalyzed} post${postsAnalyzed !== 1 ? "s" : ""} sampled</span>
@@ -268,8 +267,7 @@ function renderAISection(aiResult) {
     <div class="ai-llm-section">
       ${keyInput}
       <div id="ai-status"></div>
-    </div>
-  </div>`;
+    </div>`;
   $("ai-run-btn").addEventListener("click", () => runAIAnalysis(postTexts));
 }
 
