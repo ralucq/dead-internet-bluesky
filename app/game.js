@@ -31,21 +31,24 @@ const ACCOUNTS = [
     revealText: "Despite an unusual posting pattern, the algorithm gives this account a low score. The graph signals — which look at the follower network — could not be fully computed here, leaving the model without enough data to flag it. A person might be more suspicious. This cuts both ways: algorithms miss things humans notice, and humans flag things algorithms do not. Neither is the reliable arbiter."
   },
 
-  // --- additional individual people and declared bots (auto-generated reveal) ---
-  // Bluesky team / known individuals
-  { handle: "jay.bsky.team" },      // Jay Graber — CEO of Bluesky
-  { handle: "pfrazee.com" },        // Paul Frazee — Bluesky engineer
-  { handle: "why.bsky.team" },      // Why Bluesky? account
-  { handle: "samuel.bsky.team" },   // Samuel Newman — Bluesky
-  { handle: "bnewbold.net" },       // Bryan Newbold — AT Protocol engineer
+  // --- additional accounts from the analyzed dataset (auto-generated reveal) ---
+  // Declared bots — obvious ones (high score, recognisable names)
+  { handle: "garfieldscreens.bsky.social" },   // score 99.9 — Garfield screenshots
+  { handle: "rejectedplates.bsky.social" },     // score 99.9 — rejected license plates
+  { handle: "dwarffortressbugs.bsky.social" },  // score 99.9 — game bug tracker
+  { handle: "retrocomps.bsky.social" },         // score 99.9 — retro computing
+  { handle: "wmassweatherbot.bsky.social" },    // score 99.9 — weather
+  { handle: "hacker-news-jp.bsky.social" },     // score 99.9 — HN Japan
 
-  // Declared bots
-  { handle: "haiku-bot.bsky.social" },
-  { handle: "birdoftheday.bsky.social" },
-  { handle: "earthquakebot.bsky.social" },
-  { handle: "wordoftheday.bsky.social" },
-  { handle: "quotesbot.bsky.social" },
-  { handle: "spacepicsbot.bsky.social" },
+  // Declared bots — surprising: low score, look human
+  { handle: "forecastix.bsky.social" },         // score  1.8 — weather bot, looks very human
+  { handle: "icymilaw.org" },                   // score  3.8 — legal links bot, looks human
+  { handle: "donaldbarthelme.bsky.social" },    // score 16.0 — literary bot, looks human
+
+  // Comparison accounts — humans with varying algorithm scores
+  { handle: "precedential.bsky.social" },       // score 75.2 — human, looks bot-like
+  { handle: "thesociophi.bsky.social" },        // score 44.2 — human, mid score
+  { handle: "epochle.bsky.social" },            // score 56.3 — human, mid score
 ];
 
 function shuffle(arr) {
