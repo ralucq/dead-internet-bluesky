@@ -65,9 +65,10 @@ footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 .gbtn-secondary:hover{border-color:var(--mute)}
 
 /* Feedback banner */
-.gfeedback-ok,.gfeedback-no{border-radius:8px;padding:11px 16px;margin:0 0 16px;font-weight:600;font-size:.95rem}
+.gfeedback-ok,.gfeedback-no,.gfeedback-mid{border-radius:8px;padding:11px 16px;margin:0 0 16px;font-weight:600;font-size:.95rem}
 .gfeedback-ok{background:color-mix(in srgb,var(--b0) 18%,transparent);color:var(--b0);border:1px solid color-mix(in srgb,var(--b0) 35%,transparent)}
 .gfeedback-no{background:color-mix(in srgb,var(--b5) 15%,transparent);color:var(--b5);border:1px solid color-mix(in srgb,var(--b5) 30%,transparent)}
+.gfeedback-mid{background:color-mix(in srgb,var(--b3) 15%,transparent);color:var(--mute);border:1px solid color-mix(in srgb,var(--b3) 30%,transparent)}
 
 /* Reveal */
 .greveal-title{font-size:1.1rem;font-weight:700;margin:0 0 6px}
@@ -82,6 +83,14 @@ footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 .gsig-bot{color:var(--b5)}
 .gsig-human{color:var(--b0)}
 .gsig-dir{font-weight:700}
+
+/* Reveal links */
+.greveal-links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.glink-btn{font-size:.88rem;color:var(--accent);text-decoration:none;padding:7px 12px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:6px;white-space:nowrap}
+.glink-btn:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* Clickable handle */
+a.ghandle{color:var(--mute);text-decoration:none;font-size:.88rem}
+a.ghandle:hover{color:var(--accent);text-decoration:underline}
 
 /* End screen */
 .gend-score{font-size:3.5rem;font-weight:800;line-height:1;margin:8px 0 2px}

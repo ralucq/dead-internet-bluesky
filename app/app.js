@@ -73,6 +73,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 let model;
 try { model = await (await fetch("model.json")).json(); } catch { $("out").innerHTML = '<div class="card err">The model file (model.json) could not be loaded.</div>'; }
+if (_autoHandle && model) $("f").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
 
 function breakdown(res) {
   const bySignal = Object.fromEntries(res.parts.map((p) => [p.signal, p]));
@@ -154,6 +155,9 @@ document.addEventListener("click", (e) => {
     setTimeout(() => { link.textContent = orig; }, 1800);
   }).catch(() => {});
 });
+
+const _autoHandle = new URLSearchParams(location.search).get("handle");
+if (_autoHandle) { $("h").value = _autoHandle; }
 
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
