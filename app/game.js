@@ -1,8 +1,10 @@
 import { collectAccount, computeSignals, scoreAccount } from "./signals.js";
 
-// Ground truth label is kept only as context for the reveal text.
-// The game's main feedback compares the user's guess against the algorithm's verdict.
+// Accounts with optional custom reveal text.
+// Accounts without revealText get an auto-generated reveal from the model output.
+// Failed accounts (deleted/suspended) are auto-skipped.
 const ACCOUNTS = [
+  // --- curated accounts with written explanations ---
   {
     handle: "astronomybot.bsky.social",
     revealTitle: "Declared feed bot",
@@ -28,6 +30,23 @@ const ACCOUNTS = [
     revealTitle: "Unusual pattern — but the algorithm scores it low",
     revealText: "Despite an unusual posting pattern, the algorithm gives this account a low score. The graph signals — which look at the follower network — could not be fully computed here, leaving the model without enough data to flag it. A person might be more suspicious. This cuts both ways: algorithms miss things humans notice, and humans flag things algorithms do not. Neither is the reliable arbiter."
   },
+
+  // --- additional accounts (auto-generated reveal) ---
+  { handle: "nytimes.com" },
+  { handle: "reuters.com" },
+  { handle: "nasa.gov" },
+  { handle: "wired.com" },
+  { handle: "theguardian.com" },
+  { handle: "bbc.com" },
+  { handle: "apnews.com" },
+  { handle: "nature.com" },
+  { handle: "sciencealert.com" },
+  { handle: "arstechnica.com" },
+  { handle: "atproto.com" },
+  { handle: "pfrazee.com" },
+  { handle: "nngroup.com" },
+  { handle: "fosstodon.org" },
+  { handle: "internetarchive.org" },
 ];
 
 function shuffle(arr) {
@@ -40,23 +59,45 @@ function shuffle(arr) {
 }
 
 const SIG_LABELS = {
-  logPostsPerDay: "Posts per day",
-  logFollows: "Accounts it follows",
-  logFollowers: "Followers",
-  zeroEngagementShare: "Posts with no reaction",
-  templateShare: "Posts that start like another post",
-  minuteModeShare: "Posts at same minute of hour",
-  replyShare: "Share of replies",
-  repostShare: "Share of reposts",
-  followsBotShare: "Follows labeled as bots",
-  followerBotShare: "Followers labeled as bots",
-  followerSampleBotFollowShare: "Bot-heavy follower network",
-  meanSimilarity: "Similarity between posts",
-  exactDupShare: "Word-for-word repeated posts",
-  charSimilarity: "Letter-level similarity between posts",
-  logEngagementPerFollower: "Reactions per follower",
-  sameGapShare: "Same waiting time between posts",
-  secondModeShare: "Posts at same second of minute",
+  logPostsPerDay:              "posts per day",
+  logFollows:                  "accounts it follows",
+  logFollowers:                "followers",
+  handleDigitShare:            "digits in handle",
+  hasDisplayName:              "has a display name",
+  hasBanner:                   "has a profile banner",
+  logItemsPerDay:              "items posted per day",
+  gapCV:                       "variability in posting gaps",
+  sameGapShare:                "same waiting time between posts",
+  minuteModeShare:             "posts at same minute of hour",
+  secondModeShare:             "posts at same second of minute",
+  repostShare:                 "share of reposts",
+  replyShare:                  "share of replies",
+  quoteShare:                  "share of quote posts",
+  zeroEngagementShare:         "posts with no reaction",
+  logEngagementPerFollower:    "reactions per follower",
+  templateShare:               "posts that start like another post",
+  meanSimilarity:              "similarity between posts",
+  exactDupShare:               "word-for-word repeated posts",
+  logTextLength:               "average text length",
+  languages:                   "number of languages used",
+  linkShare:                   "share of posts with links",
+  imageShare:                  "share of posts with images",
+  mutualOfFollowers:           "followers that follow each other",
+  followerBotShare:            "followers labeled as bots",
+  followerEmptyShare:          "followers with no posts",
+  followerNoAvatarShare:       "followers without an avatar",
+  logFollowerAge:              "age of follower accounts",
+  followerDayModeShare:        "followers who joined on the same day",
+  followsBotShare:             "follows labeled as bots",
+  logSampleFollowers:          "follower sample size",
+  followerCluster:             "clustering in follower network",
+  followerSampleBotFollowShare:"bot-heavy follower network",
+  ttr100:                      "vocabulary variety",
+  lengthCV:                    "variability in post length",
+  digitCharShare:              "share of digits in posts",
+  headlineLinkShare:           "posts that look like news headlines",
+  charSimilarity:              "letter-level similarity between posts",
+  nearDupShare:                "near-duplicate posts",
 };
 
 const BAND_LABEL = {
@@ -98,38 +139,44 @@ function showStart() {
 }
 
 function pickAccount() {
-  // Avoid showing the same account twice in a row
-  if (pool.length === 0 || (pool.length === 1 && pool[0].handle === lastHandle)) {
-    pool = shuffle(ACCOUNTS);
-  }
-  if (pool[0].handle === lastHandle && pool.length > 1) {
-    pool.push(pool.shift()); // rotate so it comes back later
-  }
+  if (pool.length === 0) pool = shuffle(ACCOUNTS);
+  if (pool[0].handle === lastHandle && pool.length > 1) pool.push(pool.shift());
   return pool.shift();
 }
 
-async function loadRound() {
+async function loadRound(skipHandles = new Set()) {
+  if (skipHandles.size >= ACCOUNTS.length) {
+    // All accounts failed — give up gracefully
+    $("game-root").innerHTML = `
+      <div class="gloading">
+        <p class="gerr">Could not reach any accounts right now. Check your connection.</p>
+        <button class="gbtn-secondary" id="retry-btn">Try again</button>
+      </div>`;
+    $("retry-btn").onclick = () => loadRound();
+    return;
+  }
+
   const account = pickAccount();
-  lastHandle = account.handle;
+  if (skipHandles.has(account.handle)) {
+    return loadRound(skipHandles);
+  }
 
   $("game-root").innerHTML = `
     <div class="gloading">
       <div class="gspinner"></div>
-      <p class="gmute">Loading @${esc(account.handle)}&hellip;</p>
+      <p class="gmute">Loading&hellip;</p>
     </div>`;
 
   try {
     const { profile, items, graph } = await collectAccount(account.handle);
     const signals = computeSignals(profile, items, graph);
     const res = scoreAccount(model, signals);
+    lastHandle = account.handle;
     showRound({ account, profile, items, res });
-  } catch (e) {
-    $("game-root").innerHTML = `
-      <div class="gloading">
-        <p class="gerr">Could not load @${esc(account.handle)}: ${esc(e.message)}</p>
-        <button class="gbtn-secondary" id="retry-btn">Try another account</button>
-      </div>`;
-    $("retry-btn").onclick = loadRound;
+  } catch {
+    // Account unavailable — silently skip to the next one
+    skipHandles.add(account.handle);
+    loadRound(skipHandles);
   }
 }
 
@@ -172,15 +219,47 @@ function showRound({ account, profile, items, res }) {
       </div>
     </div>`;
 
-  // Store current round data for the reveal
-  $("game-root").dataset.round = JSON.stringify({ account, profile: { handle: profile.handle, avatar: profile.avatar, displayName: profile.displayName } });
   window._currentRound = { account, profile, items, res };
   $("btn-bot").onclick   = () => revealRound(true);
   $("btn-human").onclick = () => revealRound(false);
 }
 
+function autoRevealText(res, profile) {
+  const score = res.score.toFixed(0);
+  const bandName = res.band?.name || "";
+  const topBot = [...res.parts].filter(p => !p.marker && p.contribution > 0)
+    .sort((a, b) => b.contribution - a.contribution).slice(0, 2)
+    .map(p => SIG_LABELS[p.signal] || p.signal);
+  const topHuman = [...res.parts].filter(p => !p.marker && p.contribution < 0)
+    .sort((a, b) => a.contribution - b.contribution).slice(0, 2)
+    .map(p => SIG_LABELS[p.signal] || p.signal);
+
+  if (["high", "very high", "raised"].includes(bandName)) {
+    const signals = topBot.length ? ` The main signals driving it up: ${topBot.join(", ")}.` : "";
+    return `The model scores this account ${score}/100 — in the upper range.${signals} Whether this reflects genuine automation or just very scheduled, repetitive behaviour, the algorithm reads it the same way.`;
+  }
+  if (["very low", "low", "slightly low"].includes(bandName)) {
+    const signals = topHuman.length ? ` The signals pulling it toward human-like: ${topHuman.join(", ")}.` : "";
+    return `The model scores this account ${score}/100 — in the lower range, more similar to ordinary accounts than to declared bots.${signals}`;
+  }
+  // unclear
+  const botSig = topBot[0] ? ` Bot-direction: ${topBot[0]}.` : "";
+  const humSig = topHuman[0] ? ` Human-direction: ${topHuman[0]}.` : "";
+  return `The model scores this account ${score}/100 — in the ambiguous middle. The signals pull in both directions.${botSig}${humSig} This is exactly the range where neither the algorithm nor a person can say with confidence.`;
+}
+
+function autoRevealTitle(res, profile) {
+  const score = res.score;
+  const labels = profile.labels || [];
+  const isLabeledBot = labels.some(l => l.val === "!no-unauthenticated" || l.val === "bot");
+  if (score >= 70) return isLabeledBot ? "High score — declared bot" : "High score — bot-like behaviour";
+  if (score >= 50) return "Raised score — above the midpoint";
+  if (score >= 30) return "Ambiguous — signals point both ways";
+  return isLabeledBot ? "Low score — declared bot the model missed" : "Low score — looks like a person";
+}
+
 function revealRound(guessedBot) {
-  const { account, res } = window._currentRound;
+  const { account, profile, res } = window._currentRound;
 
   const k = Math.max(0, Math.min(6, model.bands.indexOf(res.band)));
   const pct = ((k / 6) * 100).toFixed(1);
@@ -190,7 +269,6 @@ function revealRound(guessedBot) {
   const sb = Math.round(100 * res.band.bots / model.trainedOn.bots);
   const sc = Math.round(100 * res.band.comparison / model.trainedOn.comparison);
 
-  // Algorithm verdict: unclear band → uncertain; score ≥ 50 → bot-like
   const modelUnclear = bandName === "unclear";
   const modelSaysBot = res.score >= 50;
 
@@ -210,6 +288,9 @@ function revealRound(guessedBot) {
       : "The algorithm disagrees: it thinks this account looks more like a person.";
   }
 
+  const revealTitle = account.revealTitle || autoRevealTitle(res, profile);
+  const revealText  = account.revealText  || autoRevealText(res, profile);
+
   const topParts = [...res.parts]
     .filter(p => !p.marker)
     .sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution))
@@ -228,8 +309,8 @@ function revealRound(guessedBot) {
   $("game-root").innerHTML = `
     <div class="greveal">
       <div class="${feedbackCls}">${feedbackMsg}</div>
-      <div class="greveal-title">${esc(account.revealTitle)}</div>
-      <div class="greveal-text">${esc(account.revealText)}</div>
+      <div class="greveal-title">${esc(revealTitle)}</div>
+      <div class="greveal-text">${esc(revealText)}</div>
       <div class="greveal-score">Model score: <strong>${res.score.toFixed(0)} / 100</strong> &mdash; ${esc(bandLabel)}</div>
       <div class="gscale"><div class="gscale-marker" style="left:${pct}%;--c:var(${color})"></div></div>
       <div class="gmute" style="font-size:.82rem;margin:3px 0 16px">${sb} of 100 declared bots and ${sc} of 100 ordinary accounts in the study fell in this band.</div>
