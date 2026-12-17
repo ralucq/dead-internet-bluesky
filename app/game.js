@@ -25,13 +25,13 @@ const ACCOUNTS = [
     handle: "thefittestdoc.bsky.social",
     isBot: false,
     revealTitle: "High model score — but not a declared bot",
-    revealText: "This account scores very high on the behavioral model because it posts health content on a strict, repetitive schedule with almost no engagement. It does not carry the bot self-label. This is a case where the model's behavioral signals flag something real — but whether it is a bot, a scheduling tool, or a very disciplined person, the score alone cannot say. The model gives a verdict; it cannot explain intent."
+    revealText: "This account scores very high on the behavioral model: strict posting schedule, almost no engagement, high text similarity. It does not carry the bot self-label. Is it a bot, a scheduling tool, or just a very disciplined person? The model cannot say — and neither can you from the outside. This ambiguity is not a flaw in the model; it reflects a real feature of the modern internet."
   },
   {
     handle: "thecleannewdeal.org",
     isBot: false,
     revealTitle: "Very suspicious — but the model scores it low",
-    revealText: "Even with many thousands of posts and very few follows back, the model gives this account a low score. Why? The graph signals — which look at the network of followers and who they follow — could not be fully computed. This is the model's blind spot: accounts where the follower graph is sparse or unusual give it too little data to work from."
+    revealText: "The model gives this account a low score despite its unusual posting pattern. The graph signals — which look at the follower network — could not be fully computed here, leaving the model without enough data to flag it. A person might be more suspicious. This cuts both ways: algorithms miss things humans notice, and humans flag things algorithms do not. Neither is the reliable arbiter."
   },
 ];
 
@@ -94,7 +94,8 @@ function showStart() {
     <div class="gstart">
       <div class="gstart-label">Game</div>
       <h1 class="gstart-h">Can you spot the bot?</h1>
-      <p>${gameAccounts.length} real Bluesky accounts — a mix of declared bots and ordinary people. For each one, make your guess: <strong>Bot</strong> or <strong>Human</strong>. Then see what the trained behavioral model thinks.</p>
+      <p>In 2025, telling automated accounts from real people has become genuinely hard — <strong>for humans and algorithms alike.</strong> Scheduling tools, AI-generated content, and accounts that never reply make the boundary increasingly blurry.</p>
+      <p>${gameAccounts.length} real Bluesky accounts are shown one at a time. For each one, make your guess: <strong>Bot</strong> or <strong>Human</strong>. Then see how a trained behavioral model — the kind used in this thesis — does on the same question.</p>
       <p class="gmute">Each round fetches live data from Bluesky and runs the model in your browser. It takes a few seconds per account.</p>
       <button class="gbtn-primary" id="start-btn">Start</button>
     </div>`;
@@ -229,10 +230,10 @@ function advance() {
 function showEnd() {
   const pct = total > 0 ? Math.round(100 * correct / total) : 0;
   const verdict = pct >= 80
-    ? "Sharp eye! You are good at spotting bot-like accounts."
+    ? "Good instincts — but notice which ones were ambiguous. Even a model trained on thousands of accounts gets some of these wrong."
     : pct >= 60
-    ? "Good instincts. The tricky cases show why the algorithm helps."
-    : "Tricky, right? Bot detection is hard. That is the core finding of the thesis.";
+    ? "Some easy, some hard — that split is the point. The boundary between automated and human-driven accounts is genuinely blurry in 2025."
+    : "These cases are intentionally hard. A model with AUC 0.983 still gets some wrong, and so do people. That is what this thesis is about.";
 
   $("game-root").innerHTML = `
     <div class="gend">
@@ -240,7 +241,7 @@ function showEnd() {
       <div class="gend-score">${correct} / ${total}</div>
       <div class="gend-pct">${pct}% correct</div>
       <div class="gend-verdict">${esc(verdict)}</div>
-      <p class="gmute">The behavioral model scores accounts by posting patterns, timing, text repetition and social connections &mdash; not by what they say or who they claim to be. It finds scheduled feed bots reliably but misses accounts that behave like people. That gap is what this thesis is about.</p>
+      <p class="gmute">The behavioral model scores accounts by posting patterns, timing, text repetition and social connections &mdash; not by what they say or who they claim to be. It finds clearly scheduled feed bots reliably. But scheduling tools, AI-written content, and inconsistent human behaviour all blur the line. <strong>Neither the algorithm nor people can reliably tell.</strong> That difficulty is the core argument of this thesis.</p>
       <div class="gend-buttons">
         <button class="gbtn-primary" id="replay-btn">Play again</button>
         <a class="gbtn-secondary" href="checker.html">Try the Bot Checker</a>
