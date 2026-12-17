@@ -1,0 +1,982 @@
+{
+  "generated": "2026-12-17",
+  "nBots": 598,
+  "nComp": 581,
+  "signals": [
+    {
+      "sig": "logPostsPerDay",
+      "col": "postsPerDay",
+      "group": "profile",
+      "label": "Posts per day",
+      "bots": {
+        "n": 598,
+        "mean": 30.8441,
+        "p5": 0.5332,
+        "p25": 2.4501,
+        "p50": 9.5724,
+        "p75": 23.5849,
+        "p95": 106.8112
+      },
+      "comp": {
+        "n": 581,
+        "mean": 2.8745,
+        "p5": 0.1553,
+        "p25": 0.3539,
+        "p50": 0.7904,
+        "p75": 2.0191,
+        "p95": 9.7572
+      },
+      "disc": 0.003
+    },
+    {
+      "sig": "logFollowers",
+      "col": "followers",
+      "group": "profile",
+      "label": "Followers",
+      "bots": {
+        "n": 598,
+        "mean": 1387.8043,
+        "p5": 11,
+        "p25": 44,
+        "p50": 142.5,
+        "p75": 634,
+        "p95": 5655.3
+      },
+      "comp": {
+        "n": 581,
+        "mean": 867.0448,
+        "p5": 5,
+        "p25": 35,
+        "p50": 107,
+        "p75": 392,
+        "p95": 2371
+      },
+      "disc": 0
+    },
+    {
+      "sig": "logFollows",
+      "col": "follows",
+      "group": "profile",
+      "label": "Follows",
+      "bots": {
+        "n": 598,
+        "mean": 164.3512,
+        "p5": 0,
+        "p25": 1,
+        "p50": 2,
+        "p75": 7,
+        "p95": 160.3
+      },
+      "comp": {
+        "n": 581,
+        "mean": 662.9329,
+        "p5": 1,
+        "p25": 22,
+        "p50": 95,
+        "p75": 330,
+        "p95": 1724
+      },
+      "disc": 0.002
+    },
+    {
+      "sig": "handleDigitShare",
+      "col": "handleDigitShare",
+      "group": "profile",
+      "label": "Digits in handle",
+      "bots": {
+        "n": 598,
+        "mean": 0.006,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0
+      },
+      "comp": {
+        "n": 581,
+        "mean": 0.0546,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.3636
+      },
+      "disc": 0
+    },
+    {
+      "sig": "hasDisplayName",
+      "col": "hasDisplayName",
+      "group": "profile",
+      "label": "Has display name",
+      "bots": {
+        "n": 598,
+        "mean": 0.995,
+        "p5": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "comp": {
+        "n": 581,
+        "mean": 0.8812,
+        "p5": 0,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "disc": 0
+    },
+    {
+      "sig": "hasBanner",
+      "col": "hasBanner",
+      "group": "profile",
+      "label": "Has profile banner",
+      "bots": {
+        "n": 598,
+        "mean": 0.7475,
+        "p5": 0,
+        "p25": 0,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "comp": {
+        "n": 581,
+        "mean": 0.7057,
+        "p5": 0,
+        "p25": 0,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "disc": 0
+    },
+    {
+      "sig": "logItemsPerDay",
+      "col": "itemsPerDay",
+      "group": "behaviour",
+      "label": "Items posted per day",
+      "bots": {
+        "n": 598,
+        "mean": 47.4914,
+        "p5": 0.5602,
+        "p25": 2.6371,
+        "p50": 11.3323,
+        "p75": 25.4225,
+        "p95": 118.8816
+      },
+      "comp": {
+        "n": 580,
+        "mean": 14.399,
+        "p5": 0.1889,
+        "p25": 0.4458,
+        "p50": 1.0868,
+        "p75": 3.2037,
+        "p95": 22.688
+      },
+      "disc": 0.004
+    },
+    {
+      "sig": "gapCV",
+      "col": "gapCV",
+      "group": "behaviour",
+      "label": "Posting gap variability",
+      "bots": {
+        "n": 598,
+        "mean": 1.6123,
+        "p5": 0.0016,
+        "p25": 0.2885,
+        "p50": 1.2296,
+        "p75": 2.2411,
+        "p95": 5.0704
+      },
+      "comp": {
+        "n": 580,
+        "mean": 2.6841,
+        "p5": 0.9383,
+        "p25": 1.5994,
+        "p50": 2.185,
+        "p75": 3.3185,
+        "p95": 6.1306
+      },
+      "disc": 0.097
+    },
+    {
+      "sig": "sameGapShare",
+      "col": "sameGapShare",
+      "group": "behaviour",
+      "label": "Same gap between posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.4552,
+        "p5": 0.0404,
+        "p25": 0.1818,
+        "p50": 0.4141,
+        "p75": 0.697,
+        "p95": 0.9899
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.17,
+        "p5": 0.0202,
+        "p25": 0.0606,
+        "p50": 0.1212,
+        "p75": 0.2148,
+        "p95": 0.4656
+      },
+      "disc": 0.296
+    },
+    {
+      "sig": "minuteModeShare",
+      "col": "minuteModeShare",
+      "group": "behaviour",
+      "label": "Posts at same minute of hour",
+      "bots": {
+        "n": 598,
+        "mean": 0.3648,
+        "p5": 0.05,
+        "p25": 0.0704,
+        "p50": 0.18,
+        "p75": 0.63,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0829,
+        "p5": 0.04,
+        "p25": 0.05,
+        "p50": 0.06,
+        "p75": 0.07,
+        "p95": 0.2105
+      },
+      "disc": 0.124
+    },
+    {
+      "sig": "secondModeShare",
+      "col": "secondModeShare",
+      "group": "behaviour",
+      "label": "Posts at same second",
+      "bots": {
+        "n": 598,
+        "mean": 0.2074,
+        "p5": 0.04,
+        "p25": 0.06,
+        "p50": 0.09,
+        "p75": 0.2875,
+        "p95": 0.75
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0641,
+        "p5": 0.04,
+        "p25": 0.05,
+        "p50": 0.051,
+        "p75": 0.0606,
+        "p95": 0.1
+      },
+      "disc": 0.04
+    },
+    {
+      "sig": "repostShare",
+      "col": "repostShare",
+      "group": "behaviour",
+      "label": "Share of reposts",
+      "bots": {
+        "n": 598,
+        "mean": 0.0165,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.0515
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.2016,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.08,
+        "p75": 0.3131,
+        "p95": 0.8269
+      },
+      "disc": 0.08
+    },
+    {
+      "sig": "replyShare",
+      "col": "replyShare",
+      "group": "behaviour",
+      "label": "Share of replies",
+      "bots": {
+        "n": 598,
+        "mean": 0.1046,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.03,
+        "p95": 0.67
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.4169,
+        "p5": 0,
+        "p25": 0.0612,
+        "p50": 0.3859,
+        "p75": 0.7087,
+        "p95": 0.9897
+      },
+      "disc": 0.386
+    },
+    {
+      "sig": "quoteShare",
+      "col": "quoteShare",
+      "group": "behaviour",
+      "label": "Share of quote posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.0013,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0559,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.01,
+        "p75": 0.0582,
+        "p95": 0.2859
+      },
+      "disc": 0.011
+    },
+    {
+      "sig": "zeroEngagementShare",
+      "col": "zeroEngagementShare",
+      "group": "behaviour",
+      "label": "Posts with no reaction",
+      "bots": {
+        "n": 598,
+        "mean": 0.7834,
+        "p5": 0,
+        "p25": 0.71,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.283,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.1338,
+        "p75": 0.539,
+        "p95": 0.9304
+      },
+      "disc": 0.866
+    },
+    {
+      "sig": "logEngagementPerFollower",
+      "col": "engagementPerFollower",
+      "group": "behaviour",
+      "label": "Reactions per follower",
+      "bots": {
+        "n": 598,
+        "mean": 0.0047,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.0028,
+        "p95": 0.0224
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0398,
+        "p5": 0,
+        "p25": 0.0016,
+        "p50": 0.0118,
+        "p75": 0.0437,
+        "p95": 0.165
+      },
+      "disc": 0.011
+    },
+    {
+      "sig": "templateShare",
+      "col": "templateShare",
+      "group": "behaviour",
+      "label": "Template-like posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.4996,
+        "p5": 0,
+        "p25": 0.12,
+        "p50": 0.475,
+        "p75": 0.95,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.1323,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0421,
+        "p75": 0.1352,
+        "p95": 0.6475
+      },
+      "disc": 0.433
+    },
+    {
+      "sig": "meanSimilarity",
+      "col": "meanSimilarity",
+      "group": "behaviour",
+      "label": "Similarity between posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.1664,
+        "p5": 0,
+        "p25": 0.0055,
+        "p50": 0.0421,
+        "p75": 0.2319,
+        "p95": 0.7843
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.036,
+        "p5": 0,
+        "p25": 0.0012,
+        "p50": 0.0028,
+        "p75": 0.0098,
+        "p95": 0.1855
+      },
+      "disc": 0.039
+    },
+    {
+      "sig": "exactDupShare",
+      "col": "exactDupShare",
+      "group": "behaviour",
+      "label": "Exact duplicate posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.2544,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.08,
+        "p75": 0.4275,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0635,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.0376,
+        "p95": 0.3507
+      },
+      "disc": 0.08
+    },
+    {
+      "sig": "logTextLength",
+      "col": "textLength",
+      "group": "behaviour",
+      "label": "Average text length",
+      "bots": {
+        "n": 598,
+        "mean": 129.6458,
+        "p5": 0,
+        "p25": 69.315,
+        "p50": 126.385,
+        "p75": 189.1131,
+        "p95": 255.2515
+      },
+      "comp": {
+        "n": 580,
+        "mean": 106.1276,
+        "p5": 12.557,
+        "p25": 53.0052,
+        "p50": 92.9839,
+        "p75": 150.3399,
+        "p95": 243.9607
+      },
+      "disc": 0.111
+    },
+    {
+      "sig": "languages",
+      "col": "languages",
+      "group": "behaviour",
+      "label": "Languages used",
+      "bots": {
+        "n": 598,
+        "mean": 0.6237,
+        "p5": 0,
+        "p25": 0,
+        "p50": 1,
+        "p75": 1,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 1.0155,
+        "p5": 0,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p95": 2
+      },
+      "disc": 0
+    },
+    {
+      "sig": "linkShare",
+      "col": "linkShare",
+      "group": "behaviour",
+      "label": "Posts with links",
+      "bots": {
+        "n": 598,
+        "mean": 0.4199,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.14,
+        "p75": 1,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.163,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0375,
+        "p75": 0.1519,
+        "p95": 0.99
+      },
+      "disc": 0.103
+    },
+    {
+      "sig": "imageShare",
+      "col": "imageShare",
+      "group": "behaviour",
+      "label": "Posts with images",
+      "bots": {
+        "n": 598,
+        "mean": 0.3459,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.91,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.2408,
+        "p5": 0,
+        "p25": 0.0202,
+        "p50": 0.1023,
+        "p75": 0.362,
+        "p95": 0.9688
+      },
+      "disc": 0.102
+    },
+    {
+      "sig": "mutualOfFollowers",
+      "col": "mutualOfFollowers",
+      "group": "graph",
+      "label": "Followers who follow each other",
+      "bots": {
+        "n": 598,
+        "mean": 0.0316,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.0076,
+        "p95": 0.1882
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.148,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.1696,
+        "p95": 0.8018
+      },
+      "disc": 0
+    },
+    {
+      "sig": "followerBotShare",
+      "col": "followerBotShare",
+      "group": "graph",
+      "label": "Followers labeled as bots",
+      "bots": {
+        "n": 598,
+        "mean": 0.0284,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0101,
+        "p75": 0.0313,
+        "p95": 0.1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0069,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.0417
+      },
+      "disc": 0.022
+    },
+    {
+      "sig": "followerEmptyShare",
+      "col": "followerEmptyShare",
+      "group": "graph",
+      "label": "Followers with no posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.0111,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.0204,
+        "p95": 0.0476
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.004,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.0253
+      },
+      "disc": 0
+    },
+    {
+      "sig": "followerNoAvatarShare",
+      "col": "followerNoAvatarShare",
+      "group": "graph",
+      "label": "Followers without avatar",
+      "bots": {
+        "n": 598,
+        "mean": 0.0238,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0152,
+        "p75": 0.0379,
+        "p95": 0.0769
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0118,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.019,
+        "p95": 0.0527
+      },
+      "disc": 0.076
+    },
+    {
+      "sig": "logFollowerAge",
+      "col": "followerAgeMedianDays",
+      "group": "graph",
+      "label": "Follower account age (days)",
+      "bots": {
+        "n": 598,
+        "mean": 649.2359,
+        "p5": 0,
+        "p25": 636.5289,
+        "p50": 718.1962,
+        "p75": 742.5801,
+        "p95": 1075.4383
+      },
+      "comp": {
+        "n": 580,
+        "mean": 559.6033,
+        "p5": 0,
+        "p25": 320.1835,
+        "p50": 711.1748,
+        "p75": 721.7217,
+        "p95": 1000.097
+      },
+      "disc": 0.006
+    },
+    {
+      "sig": "followerDayModeShare",
+      "col": "followerDayModeShare",
+      "group": "graph",
+      "label": "Followers joined same day",
+      "bots": {
+        "n": 598,
+        "mean": 0.0564,
+        "p5": 0,
+        "p25": 0.0345,
+        "p50": 0.0488,
+        "p75": 0.0706,
+        "p95": 0.1226
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0742,
+        "p5": 0,
+        "p25": 0.0365,
+        "p50": 0.0588,
+        "p75": 0.0909,
+        "p95": 0.209
+      },
+      "disc": 0.014
+    },
+    {
+      "sig": "followsBotShare",
+      "col": "followsBotShare",
+      "group": "graph",
+      "label": "Follows labeled as bots",
+      "bots": {
+        "n": 598,
+        "mean": 0.0291,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.1685
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0035,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0.0202
+      },
+      "disc": 0
+    },
+    {
+      "sig": "logSampleFollowers",
+      "col": "sampleFollowers",
+      "group": "graph",
+      "label": "Follower sample size",
+      "bots": {
+        "n": 598,
+        "mean": 61.2391,
+        "p5": 6,
+        "p25": 30,
+        "p50": 75,
+        "p75": 89,
+        "p95": 96
+      },
+      "comp": {
+        "n": 580,
+        "mean": 50.7103,
+        "p5": 3,
+        "p25": 21,
+        "p50": 55,
+        "p75": 78,
+        "p95": 96
+      },
+      "disc": 0.2
+    },
+    {
+      "sig": "followerCluster",
+      "col": "followerCluster",
+      "group": "graph",
+      "label": "Clustering in follower network",
+      "bots": {
+        "n": 598,
+        "mean": 0.0217,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0022,
+        "p75": 0.0112,
+        "p95": 0.1058
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0609,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0068,
+        "p75": 0.0357,
+        "p95": 0.3507
+      },
+      "disc": 0.005
+    },
+    {
+      "sig": "followerSampleBotFollowShare",
+      "col": "followerSampleBotFollowShare",
+      "group": "graph",
+      "label": "Bot-heavy follower network",
+      "bots": {
+        "n": 598,
+        "mean": 0.0269,
+        "p5": 0.0062,
+        "p25": 0.0135,
+        "p50": 0.0206,
+        "p75": 0.0309,
+        "p95": 0.069
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0045,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0023,
+        "p75": 0.0056,
+        "p95": 0.0152
+      },
+      "disc": 0.037
+    },
+    {
+      "sig": "ttr100",
+      "col": "ttr100",
+      "group": "content",
+      "label": "Vocabulary variety",
+      "bots": {
+        "n": 598,
+        "mean": 0.5289,
+        "p5": 0,
+        "p25": 0.3325,
+        "p50": 0.62,
+        "p75": 0.74,
+        "p95": 0.8415
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.7198,
+        "p5": 0.0995,
+        "p25": 0.7,
+        "p50": 0.77,
+        "p75": 0.82,
+        "p95": 0.9705
+      },
+      "disc": 0.15
+    },
+    {
+      "sig": "lengthCV",
+      "col": "lengthCV",
+      "group": "content",
+      "label": "Post length variability",
+      "bots": {
+        "n": 598,
+        "mean": 0.3877,
+        "p5": 0,
+        "p25": 0.1375,
+        "p50": 0.2665,
+        "p75": 0.4657,
+        "p95": 0.8017
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.6843,
+        "p5": 0.0545,
+        "p25": 0.4803,
+        "p50": 0.6757,
+        "p75": 0.8367,
+        "p95": 1.1825
+      },
+      "disc": 0.041
+    },
+    {
+      "sig": "digitCharShare",
+      "col": "digitCharShare",
+      "group": "content",
+      "label": "Digit share in posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.0458,
+        "p5": 0,
+        "p25": 0.0018,
+        "p50": 0.0249,
+        "p75": 0.068,
+        "p95": 0.1506
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0103,
+        "p5": 0,
+        "p25": 0.0019,
+        "p50": 0.0044,
+        "p75": 0.0095,
+        "p95": 0.0397
+      },
+      "disc": 0.024
+    },
+    {
+      "sig": "headlineLinkShare",
+      "col": "headlineLinkShare",
+      "group": "content",
+      "label": "Headline-style link posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.2623,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.01,
+        "p75": 0.5075,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.1042,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.0252,
+        "p75": 0.0944,
+        "p95": 0.576
+      },
+      "disc": 0.015
+    },
+    {
+      "sig": "charSimilarity",
+      "col": "charSimilarity",
+      "group": "content",
+      "label": "Character-level similarity",
+      "bots": {
+        "n": 598,
+        "mean": 0.202,
+        "p5": 0,
+        "p25": 0.0279,
+        "p50": 0.0831,
+        "p75": 0.291,
+        "p95": 0.8626
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0605,
+        "p5": 0.0005,
+        "p25": 0.0113,
+        "p50": 0.0213,
+        "p75": 0.0433,
+        "p95": 0.2592
+      },
+      "disc": 0.062
+    },
+    {
+      "sig": "nearDupShare",
+      "col": "nearDupShare",
+      "group": "content",
+      "label": "Near-duplicate posts",
+      "bots": {
+        "n": 598,
+        "mean": 0.3261,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0.1333,
+        "p75": 0.6458,
+        "p95": 1
+      },
+      "comp": {
+        "n": 580,
+        "mean": 0.0859,
+        "p5": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0.0667,
+        "p95": 0.55
+      },
+      "disc": 0.133
+    }
+  ]
+}
