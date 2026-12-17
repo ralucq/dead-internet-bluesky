@@ -37,10 +37,6 @@ form#f:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(128,128,12
 #go{padding:15px 26px;border:none;border-left:1.5px solid var(--line);background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;flex-shrink:0;white-space:nowrap;transition:opacity .15s}
 #go:hover{opacity:.85}
 #go:disabled{opacity:.5;cursor:wait}
-/* Example handles */
-.example-row{margin-top:12px;font-size:.82rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
-.ex-handle{background:none;border:1px solid var(--line);border-radius:5px;padding:3px 10px;font:inherit;font-size:.8rem;color:var(--mute);cursor:pointer;transition:border-color .15s,color .15s}
-.ex-handle:hover{color:var(--ink);border-color:var(--mute)}
 /* Results area */
 #out{max-width:1300px;margin:36px auto 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:18px;overflow:hidden;display:grid;grid-template-columns:1fr}
@@ -144,12 +140,6 @@ a{color:var(--accent)}
       <input id="h" placeholder="name.bsky.social" autocomplete="off" spellcheck="false" aria-label="Bluesky handle">
       <button id="go">Check</button>
     </form>
-    <div class="example-row">
-      <span>Try:</span>
-      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">astronomybot.bsky.social</button>
-      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">garfieldscreens.bsky.social</button>
-      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">wmassweatherbot.bsky.social</button>
-    </div>
   </div>
   <div id="out" aria-live="polite"></div>
   <details>
