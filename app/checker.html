@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t)})();</script>
 <title>Bot Checker · Is Anyone There?</title>
-<meta name="description" content="Compares a Bluesky account with declared bots and ordinary accounts. Part of a master's thesis on the Dead Internet Theory.">
+<meta name="description" content="Compares a Bluesky account with declared bots and ordinary accounts. Part of a master's thesis on the What is Dead Internet Theory?.">
 <style>
 .sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
@@ -95,18 +95,18 @@ a{color:var(--accent)}
   <div class="sitenav-inner">
     <a class="sitenav-brand" href="index.html">Is Anyone There?</a>
     <div class="sitenav-links">
-      <a href="theory.html">Dead Internet Theory</a>
+      <a href="theory.html">What is Dead Internet Theory?</a>
       <a href="checker.html" class="active">Bot Checker</a>
-      <a href="guide.html">How to read results</a>
+      <a href="guide.html">How to read the Bot Checker results</a>
       <a href="explorer.html">Signal Explorer</a>
-      <a href="game.html">Spot the bot</a>
+      <a href="game.html">Game: Can you spot the bot?</a>
     </div>
     <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()"></button>
   </div>
 </nav>
 <main>
   <h1>Bot Checker</h1>
-  <p class="sub">Enter a Bluesky handle. The page compares the account with declared bots and ordinary accounts from a study on the Dead Internet Theory.</p>
+  <p class="sub">Enter a Bluesky handle. The page compares the account with declared bots and ordinary accounts from a study on the What is Dead Internet Theory?.</p>
   <form id="f">
     <input id="h" placeholder="name.bsky.social" autocomplete="off" spellcheck="false" aria-label="Bluesky handle">
     <button id="go">Check</button>
@@ -118,7 +118,7 @@ a{color:var(--accent)}
     <p class="mute">The result is a level of evidence, not a verdict. It measures how much the account looks like the declared bots of the study, which are mostly scheduled feed accounts (news, weather, alerts). It cannot see AI-driven or fake-person accounts that behave like people and do not say what they are. An ordinary account can also look like a bot (for example one that posts only links on a schedule). Never use the result to accuse a person.</p>
     <p class="mute">Below the bot score, the page also checks the posts for 5 AI-writing signals using simple text rules (always free). An optional &ldquo;Run AI analysis&rdquo; button checks 3 more signals that require judgment; it uses an Anthropic API key that you supply. That key is sent only to Anthropic&rsquo;s API and is stored only in your browser.</p>
   </details>
-  <footer>Master's thesis: Dead Internet Theory, an analysis of behavior and social connections among Bluesky accounts.</footer>
+  <footer>Master's thesis: What is Dead Internet Theory?, an analysis of behavior and social connections among Bluesky accounts.</footer>
 </main>
 <script src="theme.js"></script>
 <script type="module" src="app.js"></script>
