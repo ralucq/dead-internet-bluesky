@@ -33,22 +33,42 @@ const ACCOUNTS = [
 
   // --- additional accounts from the analyzed dataset (auto-generated reveal) ---
   // Declared bots — obvious ones (high score, recognisable names)
-  { handle: "garfieldscreens.bsky.social" },   // score 99.9 — Garfield screenshots
-  { handle: "rejectedplates.bsky.social" },     // score 99.9 — rejected license plates
-  { handle: "dwarffortressbugs.bsky.social" },  // score 99.9 — game bug tracker
-  { handle: "retrocomps.bsky.social" },         // score 99.9 — retro computing
-  { handle: "wmassweatherbot.bsky.social" },    // score 99.9 — weather
-  { handle: "hacker-news-jp.bsky.social" },     // score 99.9 — HN Japan
+  { handle: "garfieldscreens.bsky.social" },        // score 99.9 — Garfield screenshots
+  { handle: "rejectedplates.bsky.social" },          // score 99.9 — rejected license plates
+  { handle: "dwarffortressbugs.bsky.social" },       // score 99.9 — game bug tracker
+  { handle: "retrocomps.bsky.social" },              // score 99.9 — retro computing
+  { handle: "wmassweatherbot.bsky.social" },         // score 99.9 — weather
+  { handle: "hacker-news-jp.bsky.social" },          // score 99.9 — HN Japan
+  { handle: "catmemehourly.bsky.social" },           // score 98.4 — hourly cat memes
+  { handle: "pkmnframes.bsky.social" },              // score 99.8 — Pokémon frames
+  { handle: "marioframes.bsky.social" },             // score 100  — Mario frames
+  { handle: "fivefoldquotes.bsky.social" },          // score 99.9 — quotes
+  { handle: "bruinsnhlbot.bsky.social" },            // score 98.6 — NHL sports
+  { handle: "worldcupscorigami.bsky.social" },       // score 95.8 — sports data
+  { handle: "random-d.uk" },                         // score 100  — random images
+  { handle: "notphillies.bsky.social" },             // score 99.3 — baseball scores
+  { handle: "everylot.det.city" },                   // score 99.7 — Detroit city lots
+  { handle: "yuzuruhourly.bsky.social" },            // score 99.7 — hourly posts
 
   // Declared bots — surprising: low score, look human
-  { handle: "forecastix.bsky.social" },         // score  1.8 — weather bot, looks very human
-  { handle: "icymilaw.org" },                   // score  3.8 — legal links bot, looks human
-  { handle: "donaldbarthelme.bsky.social" },    // score 16.0 — literary bot, looks human
+  { handle: "forecastix.bsky.social" },              // score  1.8 — weather bot, looks very human
+  { handle: "icymilaw.org" },                        // score  3.8 — legal links bot, looks human
+  { handle: "donaldbarthelme.bsky.social" },         // score 16.0 — literary bot, looks human
+  { handle: "skycle.app" },                          // score  0.8 — declared bot, extremely human-looking
+  { handle: "feed-discovery.bsky.social" },          // score  2.8 — declared bot, looks human
+  { handle: "dumsterfirefella.bsky.social" },        // score  7.6 — declared bot, looks human
+  { handle: "govbotelections.bsky.social" },         // score 20.3 — election bot, looks human
+  { handle: "art.keo.computer" },                    // score 20.9 — art bot, looks human
 
   // Comparison accounts — humans with varying algorithm scores
-  { handle: "precedential.bsky.social" },       // score 75.2 — human, looks bot-like
-  { handle: "thesociophi.bsky.social" },        // score 44.2 — human, mid score
-  { handle: "epochle.bsky.social" },            // score 56.3 — human, mid score
+  { handle: "algorithmbot.bsky.social" },            // score 74.3 — "bot" in name, not a declared bot
+  { handle: "labeler.bot-tan.com" },                 // score 66.4 — bot-sounding, comparison account
+  { handle: "precedential.bsky.social" },            // score 75.2 — looks bot-like
+  { handle: "gammonnews.bsky.social" },              // score 64.5 — mid score
+  { handle: "thesociophi.bsky.social" },             // score 44.2 — mid score
+  { handle: "epochle.bsky.social" },                 // score 56.3 — mid score
+  { handle: "severalroosters.bsky.social" },         // score  0.2 — clearly human
+  { handle: "lockelamora.bsky.social" },             // score  0.2 — clearly human
 ];
 
 function shuffle(arr) {
