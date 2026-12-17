@@ -323,7 +323,7 @@ function revealRound(guessedBot) {
       <button class="gbtn-primary" id="next-btn">Try another account</button>
     </div>`;
 
-  $("next-btn").onclick = loadRound;
+  $("next-btn").onclick = () => loadRound();
 }
 
 init();
