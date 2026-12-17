@@ -152,10 +152,9 @@ function showStart() {
     <div class="gstart">
       <div class="gstart-label">Game</div>
       <h1 class="gstart-h">Can you spot the bot?</h1>
-      <p>In 2025, telling automated accounts from real people has become genuinely hard &mdash; <strong>for humans and algorithms alike.</strong> Scheduling tools, AI-generated content, and accounts that never reply make the boundary increasingly blurry.</p>
-      <p>One real Bluesky account is shown at random. Make your guess: <strong>Bot</strong> or <strong>Human</strong>. Then see how the trained behavioral model &mdash; the kind used in this thesis &mdash; responds to the same question.</p>
-      <p class="gmute">The app fetches live data from Bluesky and runs the model in your browser. It takes a few seconds to load.</p>
-      <button class="gbtn-primary" id="start-btn">Start</button>
+      <p>A real Bluesky account is shown at random. Guess <strong>Bot</strong> or <strong>Human</strong>, then see what the algorithm thinks.</p>
+      <button class="gbtn-primary" id="start-btn" style="margin-top:8px;padding:14px 36px;font-size:1.05rem">Start</button>
+      <p class="gmute" style="margin-top:14px;font-size:.85rem">Fetches live data from Bluesky — takes a few seconds to load.</p>
     </div>`;
   $("start-btn").onclick = () => loadRound();
 }

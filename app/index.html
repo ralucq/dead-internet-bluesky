@@ -10,7 +10,7 @@
 .sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
 .sitenav-brand{font-weight:700;color:var(--ink);text-decoration:none;padding:13px 20px 13px 0;white-space:nowrap;font-size:1.05rem}
-.sitenav-links{display:flex;flex-wrap:nowrap;overflow:hidden}
+.sitenav-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}.sitenav-links::-webkit-scrollbar{display:none}
 .sitenav-links a{color:var(--mute);text-decoration:none;padding:13px 9px;font-size:.82rem;border-bottom:3px solid transparent;white-space:nowrap}
 .sitenav-links a:hover{color:var(--ink)}
 .sitenav-links a.active{color:var(--accent);font-weight:600;border-bottom-color:var(--accent)}
@@ -34,11 +34,13 @@ a{color:var(--accent)}
 /* tool grid */
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:680px){.tool-grid{grid-template-columns:1fr}}
-.tool-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
-.tool-card:hover{border-color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tool-card:hover{border-color:var(--ink);box-shadow:0 4px 20px rgba(0,0,0,.12);transform:translateY(-2px)}
 .tool-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .tool-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
 .tool-desc{font-size:.9rem;color:var(--mute);margin:4px 0 0;line-height:1.6;flex:1}
+.tool-arrow{font-size:1.1rem;color:var(--mute);margin-top:12px;transition:transform .15s;align-self:flex-end}
+.tool-card:hover .tool-arrow{transform:translateX(4px);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -66,21 +68,25 @@ a{color:var(--accent)}
       <div class="tool-tag">Bot Checker</div>
       <div class="tool-title">Score any Bluesky account</div>
       <p class="tool-desc">Enter a handle. 37 behavioural signals measured in your browser — timing, content, profile, and social graph — and a 0–100 bot-likeness score with a full breakdown.</p>
+      <div class="tool-arrow">→</div>
     </a>
     <a href="game.html" class="tool-card">
       <div class="tool-tag">Game</div>
       <div class="tool-title">Can you spot the bot?</div>
       <p class="tool-desc">A Bluesky account is shown at random. Guess whether it's a bot before the algorithm does and see if you agree. Surprising results guaranteed.</p>
+      <div class="tool-arrow">→</div>
     </a>
     <a href="explorer.html" class="tool-card">
       <div class="tool-tag">Signal Explorer</div>
       <div class="tool-title">How each signal separates bots from people</div>
       <p class="tool-desc">Percentile charts for all 37 signals, comparing the 598 declared bots and 581 ordinary accounts in the study. Sortable and searchable.</p>
+      <div class="tool-arrow">→</div>
     </a>
     <a href="theory.html" class="tool-card">
       <div class="tool-tag">Background</div>
       <div class="tool-title">What is Dead Internet Theory?</div>
       <p class="tool-desc">Where the theory comes from, what it claims, and what this study's data says about it.</p>
+      <div class="tool-arrow">→</div>
     </a>
   </div>
 </main>
