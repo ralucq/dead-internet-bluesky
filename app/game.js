@@ -31,22 +31,21 @@ const ACCOUNTS = [
     revealText: "Despite an unusual posting pattern, the algorithm gives this account a low score. The graph signals — which look at the follower network — could not be fully computed here, leaving the model without enough data to flag it. A person might be more suspicious. This cuts both ways: algorithms miss things humans notice, and humans flag things algorithms do not. Neither is the reliable arbiter."
   },
 
-  // --- additional accounts (auto-generated reveal) ---
-  { handle: "nytimes.com" },
-  { handle: "reuters.com" },
-  { handle: "nasa.gov" },
-  { handle: "wired.com" },
-  { handle: "theguardian.com" },
-  { handle: "bbc.com" },
-  { handle: "apnews.com" },
-  { handle: "nature.com" },
-  { handle: "sciencealert.com" },
-  { handle: "arstechnica.com" },
-  { handle: "atproto.com" },
-  { handle: "pfrazee.com" },
-  { handle: "nngroup.com" },
-  { handle: "fosstodon.org" },
-  { handle: "internetarchive.org" },
+  // --- additional individual people and declared bots (auto-generated reveal) ---
+  // Bluesky team / known individuals
+  { handle: "jay.bsky.team" },      // Jay Graber — CEO of Bluesky
+  { handle: "pfrazee.com" },        // Paul Frazee — Bluesky engineer
+  { handle: "why.bsky.team" },      // Why Bluesky? account
+  { handle: "samuel.bsky.team" },   // Samuel Newman — Bluesky
+  { handle: "bnewbold.net" },       // Bryan Newbold — AT Protocol engineer
+
+  // Declared bots
+  { handle: "haiku-bot.bsky.social" },
+  { handle: "birdoftheday.bsky.social" },
+  { handle: "earthquakebot.bsky.social" },
+  { handle: "wordoftheday.bsky.social" },
+  { handle: "quotesbot.bsky.social" },
+  { handle: "spacepicsbot.bsky.social" },
 ];
 
 function shuffle(arr) {
