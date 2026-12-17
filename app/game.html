@@ -28,6 +28,71 @@ h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 24px}
 a{color:var(--accent)}
 footer{color:var(--mute);font-size:.85rem;margin-top:28px}
+
+/* Game layout */
+#game-root{max-width:620px;margin:0 auto;padding:8px 0 48px}
+.gstart,.ground,.greveal,.gend,.gloading{padding:4px 0}
+.gstart-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.gstart-h{font-size:1.7rem;margin:0 0 12px}
+.gprogress{font-size:.82rem;color:var(--mute);margin-bottom:16px}
+.gmute{color:var(--mute)}
+.gerr{color:var(--b5)}
+
+/* Profile card */
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.gprofile{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gavatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.gavatar-empty{background:var(--line)}
+.gname{font-weight:700;font-size:1.05rem}
+.ghandle{color:var(--mute);font-size:.88rem}
+.gbio{font-size:.88rem;color:var(--mute);margin:0 0 10px;line-height:1.45}
+.gstats{display:flex;gap:16px;font-size:.82rem;color:var(--mute);margin:0 0 14px}
+.gpost-label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:8px}
+.gpost{font-size:.88rem;border-left:2px solid var(--line);padding:6px 10px;margin:0 0 7px;line-height:1.45}
+
+/* Guess buttons */
+.gquestion{font-size:1.05rem;font-weight:600;text-align:center;margin:4px 0 14px}
+.gbtns{display:flex;gap:12px;justify-content:center;margin-bottom:4px}
+.gbtn-bot,.gbtn-human{padding:11px 28px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;border:2px solid transparent;transition:opacity .15s}
+.gbtn-bot{background:var(--b5);color:#fff;border-color:var(--b5)}
+.gbtn-human{background:var(--b0);color:#fff;border-color:var(--b0)}
+.gbtn-bot:hover,.gbtn-human:hover{opacity:.85}
+
+/* Primary / secondary buttons */
+.gbtn-primary{background:var(--ink);color:var(--bg);border:none;padding:10px 24px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;display:inline-block;text-decoration:none;margin-top:4px}
+.gbtn-primary:hover{opacity:.85}
+.gbtn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 24px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;display:inline-block;text-decoration:none}
+.gbtn-secondary:hover{border-color:var(--mute)}
+
+/* Feedback banner */
+.gfeedback-ok,.gfeedback-no{border-radius:8px;padding:11px 16px;margin:0 0 16px;font-weight:600;font-size:.95rem}
+.gfeedback-ok{background:color-mix(in srgb,var(--b0) 18%,transparent);color:var(--b0);border:1px solid color-mix(in srgb,var(--b0) 35%,transparent)}
+.gfeedback-no{background:color-mix(in srgb,var(--b5) 15%,transparent);color:var(--b5);border:1px solid color-mix(in srgb,var(--b5) 30%,transparent)}
+
+/* Reveal */
+.greveal-title{font-size:1.1rem;font-weight:700;margin:0 0 6px}
+.greveal-text{color:var(--mute);font-size:.9rem;line-height:1.55;margin:0 0 18px}
+.greveal-score{font-weight:600;margin:0 0 5px}
+.gscale{height:8px;border-radius:4px;background:linear-gradient(to right,var(--b0),var(--b3),var(--b6));position:relative;margin:4px 0 3px}
+.gscale-marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--card);border:2.5px solid var(--c,var(--ink))}
+.gsigs-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 7px}
+.gsigs{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-bottom:20px}
+@media(max-width:480px){.gsigs{grid-template-columns:1fr}}
+.gsig{font-size:.84rem}
+.gsig-bot{color:var(--b5)}
+.gsig-human{color:var(--b0)}
+.gsig-dir{font-weight:700}
+
+/* End screen */
+.gend-score{font-size:3.5rem;font-weight:800;line-height:1;margin:8px 0 2px}
+.gend-pct{font-size:1rem;color:var(--mute);margin-bottom:10px}
+.gend-verdict{font-size:1.05rem;font-weight:600;margin-bottom:12px}
+.gend-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+/* Loading spinner */
+.gloading{text-align:center;padding:48px 0}
+.gspinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:gspin .8s linear infinite;margin:0 auto 16px}
+@keyframes gspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -44,10 +109,10 @@ footer{color:var(--mute);font-size:.85rem;margin-top:28px}
   </div>
 </nav>
 <main>
-  <h1>Game: Can you spot the bot?</h1>
-  <p class="sub">A Bluesky profile is shown. Is it a bot or a real person? Make your guess, then see what the algorithm thinks.</p>
-  <footer>Master's thesis: Dead Internet Theory, an analysis of behavior and social connections among Bluesky accounts.</footer>
+  <div id="game-root"><p class="gmute">Loading&hellip;</p></div>
+  <footer>Master&rsquo;s thesis: Dead Internet Theory, an analysis of behavior and social connections among Bluesky accounts.</footer>
 </main>
 <script src="theme.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>
