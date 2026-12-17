@@ -149,7 +149,9 @@ a{color:var(--accent)}
     <p class="mute">Below the bot score, the page also checks the posts for 5 AI-writing signals using simple text rules (always free). An optional &ldquo;Run AI analysis&rdquo; button checks 3 more signals that require judgment; it uses an Anthropic API key that you supply. That key is sent only to Anthropic&rsquo;s API and is stored only in your browser.</p>
   </details>
 
-  <div class="guide-section">
+  <details style="margin-top:32px">
+  <summary style="cursor:pointer;font-weight:600;font-size:.95rem">How to read the results</summary>
+  <div class="guide-section" style="margin-top:16px;border-top:none;padding-top:0">
     <h2>The score</h2>
     <p>The score goes from <strong>0 to 100</strong>. It shows how similar an account's behaviour is to a group of 598 Bluesky accounts that openly call themselves bots — compared with 581 ordinary accounts. The higher the score, the more the account looks like those declared bots.</p>
     <p>The comparison group consists mostly of <em>scheduled feed accounts</em>: accounts that automatically post news headlines, sports results, weather updates, and similar content on a fixed timetable.</p>
@@ -206,6 +208,7 @@ a{color:var(--accent)}
       </ul>
     </div>
   </div>
+  </details>
 </main>
 <script src="theme.js"></script>
 <script type="module" src="app.js"></script>

@@ -23,15 +23,12 @@
 .theme-toggle:hover{color:var(--ink);border-color:var(--mute)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1300px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 24px}
+main{max-width:1300px;margin:0 auto;padding:0 16px;min-height:calc(100vh - 56px);display:flex;flex-direction:column}
 a{color:var(--accent)}
-footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 
 /* Game layout */
-#game-root{padding:8px 0 48px}
-.gstart{max-width:480px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px 40px;text-align:center}
+#game-root{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.gstart{max-width:440px;width:100%;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:36px 32px;text-align:center}
 .ground,.greveal,.gend,.gloading{padding:4px 0}
 .gstart-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
 .gstart-h{font-size:1.5rem;line-height:1.2;margin:0 0 14px;font-weight:700}

@@ -50,15 +50,21 @@ h1{font-size:1.5rem;line-height:1.2;margin:0 0 8px;font-weight:700}
 .sig-group-tag{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .sig-disc-row{height:3px;background:var(--line);border-radius:2px;margin-bottom:14px}
 .sig-disc-fill{height:100%;border-radius:2px;background:var(--accent);opacity:.45}
-/* box plots */
-.boxplots{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.bp-row{display:flex;align-items:center;gap:8px;font-size:.78rem}
-.bp-row-label{flex:0 0 56px;text-align:right;color:var(--mute);font-size:.75rem}
-.bp-track{flex:1;height:20px;position:relative;min-width:0}
-.bp-whisker{position:absolute;top:50%;height:2px;transform:translateY(-50%)}
-.bp-box{position:absolute;top:3px;bottom:3px;border-radius:2px;opacity:.85}
-.bp-median{position:absolute;top:1px;bottom:1px;width:2px;border-radius:1px}
-.bp-n{flex:0 0 auto;color:var(--mute);font-size:.7rem}
+/* bar charts */
+.barplots{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{flex:0 0 48px;text-align:right;font-size:.75rem;font-weight:600}
+.bar-track{flex:1;height:12px;background:var(--line);border-radius:3px;overflow:hidden;min-width:0}
+.bar-fill{height:100%;border-radius:3px;opacity:.85}
+.bar-val{flex:0 0 48px;font-size:.72rem;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+/* chart key */
+.chart-key{display:inline-flex;flex-direction:column;gap:4px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.78rem;margin-bottom:20px}
+.ck-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:4px}
+.ck-row{display:flex;align-items:center;gap:8px}
+.ck-lbl{flex:0 0 42px;text-align:right;font-size:.72rem;font-weight:600}
+.ck-track{width:100px;height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.ck-fill{height:100%;border-radius:3px;opacity:.85}
+.ck-note{font-size:.7rem;color:var(--mute);margin-top:5px}
 /* detail panel */
 .sig-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.82rem;color:var(--mute);display:none}
 .sig-card.open .sig-detail{display:block}
@@ -93,17 +99,30 @@ h1{font-size:1.5rem;line-height:1.2;margin:0 0 8px;font-weight:700}
 </nav>
 <main>
   <h1>Signal Explorer</h1>
-  <p class="sub">Each chart compares <span style="color:var(--bot);font-weight:600">declared bots</span> and <span style="color:var(--human);font-weight:600">ordinary accounts</span> — 5th–95th range, interquartile box, and median. Click a card for exact numbers.</p>
+  <p class="sub">37 signals measured for <span style="color:var(--bot);font-weight:600">declared bots</span> and <span style="color:var(--human);font-weight:600">ordinary accounts</span>. Each bar shows the typical (median) value — longer bar means that group scores higher on that signal. The % shows <strong>separation power</strong>: how clearly this signal tells the two groups apart. Click any card for exact numbers.</p>
 
   <div class="legend">
     <span><span class="legend-dot" style="background:var(--bot)"></span>Declared bots (n=<span id="n-bots">…</span>)</span>
     <span><span class="legend-dot" style="background:var(--human)"></span>Ordinary accounts (n=<span id="n-comp">…</span>)</span>
   </div>
 
+  <div class="chart-key">
+    <div class="ck-title">How to read</div>
+    <div class="ck-row">
+      <span class="ck-lbl" style="color:var(--bot)">Bots</span>
+      <div class="ck-track"><div class="ck-fill" style="width:78%;background:var(--bot)"></div></div>
+    </div>
+    <div class="ck-row">
+      <span class="ck-lbl" style="color:var(--human)">People</span>
+      <div class="ck-track"><div class="ck-fill" style="width:24%;background:var(--human)"></div></div>
+    </div>
+    <div class="ck-note">bar = median value on a shared scale</div>
+  </div>
+
   <div class="controls">
     <span class="sort-label">Sort by:</span>
     <select id="sort-select">
-      <option value="disc">Most discriminating first</option>
+      <option value="disc">Most useful for detection</option>
       <option value="group">Signal group</option>
       <option value="alpha">Alphabetical</option>
     </select>
@@ -128,17 +147,12 @@ fetch("explorer_data.json").then(r => r.json()).then(data => {
     return v.toFixed(3);
   }
 
-  function renderBoxPlot(stats, color, globalMin, globalMax) {
-    if (!stats) return '<div class="bp-track"><span style="font-size:.7rem;color:var(--mute)">no data</span></div>';
-    const span = globalMax - globalMin || 1;
-    const pct = v => ((v - globalMin) / span * 100).toFixed(2) + "%";
-    const w5  = pct(stats.p5),  w95 = pct(stats.p95);
-    const q1  = pct(stats.p25), q3  = pct(stats.p75);
-    const med = pct(stats.p50);
-    return `<div class="bp-track">
-      <div class="bp-whisker" style="left:${w5};right:calc(100% - ${w95});background:${color};opacity:.4"></div>
-      <div class="bp-box"    style="left:${q1};right:calc(100% - ${q3});background:${color}"></div>
-      <div class="bp-median" style="left:${med};background:var(--card)"></div>
+  function renderBar(stats, color, gMin, gMax) {
+    if (!stats) return '<div class="bar-track"></div>';
+    const span = gMax - gMin || 1;
+    const pct = Math.max(0, Math.min(100, (stats.p50 - gMin) / span * 100));
+    return `<div class="bar-track" title="Median: ${fmt(stats.p50)}">
+      <div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div>
     </div>`;
   }
 
@@ -152,20 +166,20 @@ fetch("explorer_data.json").then(r => r.json()).then(data => {
     return `<div class="sig-card" data-sig="${sig.sig}" data-group="${sig.group}">
       <div class="sig-card-header">
         <div class="sig-name">${sig.label}</div>
-        <div class="sig-disc-pct">${discPct}%</div>
+        <div class="sig-disc-pct" title="Separation power: how clearly this signal tells bots from ordinary accounts">${discPct}% sep.</div>
       </div>
       <div class="sig-group-tag">${GROUP_LABELS[sig.group]}</div>
       <div class="sig-disc-row"><div class="sig-disc-fill" style="width:${discPct}%"></div></div>
-      <div class="boxplots">
-        <div class="bp-row">
-          <div class="bp-row-label" style="color:var(--bot)">Bots</div>
-          ${renderBoxPlot(sig.bots, "var(--bot)", gMin, gMax)}
-          <div class="bp-n">${sig.bots ? sig.bots.n : 0}</div>
+      <div class="barplots">
+        <div class="bar-row">
+          <div class="bar-label" style="color:var(--bot)">Bots</div>
+          ${renderBar(sig.bots, "var(--bot)", gMin, gMax)}
+          <div class="bar-val">${sig.bots ? fmt(sig.bots.p50) : "—"}</div>
         </div>
-        <div class="bp-row">
-          <div class="bp-row-label" style="color:var(--human)">People</div>
-          ${renderBoxPlot(sig.comp, "var(--human)", gMin, gMax)}
-          <div class="bp-n">${sig.comp ? sig.comp.n : 0}</div>
+        <div class="bar-row">
+          <div class="bar-label" style="color:var(--human)">People</div>
+          ${renderBar(sig.comp, "var(--human)", gMin, gMax)}
+          <div class="bar-val">${sig.comp ? fmt(sig.comp.p50) : "—"}</div>
         </div>
       </div>
       <div class="sig-detail">
@@ -177,7 +191,7 @@ fetch("explorer_data.json").then(r => r.json()).then(data => {
           <tr><td>p5–p95</td><td class="td-bot">${sig.bots ? fmt(sig.bots.p5)+"–"+fmt(sig.bots.p95) : "—"}</td><td class="td-human">${sig.comp ? fmt(sig.comp.p5)+"–"+fmt(sig.comp.p95) : "—"}</td></tr>
           <tr><td>n</td>    <td class="td-bot">${sig.bots ? sig.bots.n : 0}</td><td class="td-human">${sig.comp ? sig.comp.n : 0}</td></tr>
         </table>
-        <div style="margin-top:8px;line-height:1.4">Discrimination: <strong>${(sig.disc*100).toFixed(1)}%</strong> <span style="color:var(--mute);font-size:.75rem">(median gap relative to p5–p95 range)</span></div>
+        <div style="margin-top:8px;line-height:1.4">Separation power: <strong>${(sig.disc*100).toFixed(1)}%</strong> <span style="color:var(--mute);font-size:.75rem">(median gap relative to the full range)</span></div>
       </div>
     </div>`;
   }
