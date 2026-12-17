@@ -71,6 +71,9 @@ const COLORS = ["--b0", "--b1", "--b2", "--b3", "--b4", "--b5", "--b6"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+const _autoHandle = new URLSearchParams(location.search).get("handle");
+if (_autoHandle) { $("h").value = _autoHandle; }
+
 let model;
 try { model = await (await fetch("model.json")).json(); } catch { $("out").innerHTML = '<div class="card err">The model file (model.json) could not be loaded.</div>'; }
 if (_autoHandle && model) $("f").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
@@ -155,9 +158,6 @@ document.addEventListener("click", (e) => {
     setTimeout(() => { link.textContent = orig; }, 1800);
   }).catch(() => {});
 });
-
-const _autoHandle = new URLSearchParams(location.search).get("handle");
-if (_autoHandle) { $("h").value = _autoHandle; }
 
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
