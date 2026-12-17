@@ -10,8 +10,8 @@
 .sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
 .sitenav-brand{font-weight:700;color:var(--ink);text-decoration:none;padding:13px 20px 13px 0;white-space:nowrap;font-size:1.05rem}
-.sitenav-links{display:flex;flex-wrap:wrap}
-.sitenav-links a{color:var(--mute);text-decoration:none;padding:13px 12px;font-size:.9rem;border-bottom:3px solid transparent;white-space:nowrap}
+.sitenav-links{display:flex;flex-wrap:nowrap;overflow:hidden}
+.sitenav-links a{color:var(--mute);text-decoration:none;padding:13px 9px;font-size:.82rem;border-bottom:3px solid transparent;white-space:nowrap}
 .sitenav-links a:hover{color:var(--ink)}
 .sitenav-links a.active{color:var(--accent);font-weight:600;border-bottom-color:var(--accent)}
 :root{--bg:#F7F7F5;--card:#FFFFFF;--ink:#0D0D0D;--mute:#666666;--line:#E5E5E3;--accent:#0D0D0D;
@@ -95,11 +95,11 @@ a{color:var(--accent)}
   <div class="sitenav-inner">
     <a class="sitenav-brand" href="index.html">Is Anyone There?</a>
     <div class="sitenav-links">
-      <a href="theory.html">What is Dead Internet Theory?</a>
+      <a href="theory.html">Dead Internet Theory</a>
       <a href="checker.html" class="active">Bot Checker</a>
-      <a href="guide.html">How to read the Bot Checker results</a>
+      <a href="guide.html">How to read results</a>
       <a href="explorer.html">Signal Explorer</a>
-      <a href="game.html">Game: Can you spot the bot?</a>
+      <a href="game.html">Spot the bot</a>
     </div>
     <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()"></button>
   </div>
