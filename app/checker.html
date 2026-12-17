@@ -86,6 +86,27 @@ ul.r li:first-child{border-top:0}
 details{margin-top:18px}summary{cursor:pointer;font-weight:600}
 footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 a{color:var(--accent)}
+/* Guide section */
+.guide-section{margin-top:52px;padding-top:36px;border-top:1px solid var(--line);max-width:860px}
+.guide-section h2{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:36px 0 12px;padding-top:4px;border-top:1px solid var(--line)}
+.guide-section h2:first-child{border-top:none;margin-top:0;padding-top:0}
+.guide-section p{margin:0 0 14px}
+.scale-bar{height:10px;border-radius:5px;background:linear-gradient(to right,var(--b0),var(--b1),var(--b2),var(--b3),var(--b4),var(--b5),var(--b6));margin:4px 0 6px}
+.scale-ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute);margin-bottom:20px}
+.band-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.band-row{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:11px 14px}
+.band-dot{width:12px;height:12px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.band-label{font-weight:700;font-size:.93rem;margin-bottom:1px}
+.band-desc{color:var(--mute);font-size:.87rem}
+.gcat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media(max-width:560px){.gcat-grid{grid-template-columns:1fr}}
+.gcat-block{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.gcat-block-name{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
+.gcat-block-desc{font-size:.9rem;margin:0 0 10px;line-height:1.5}
+.gcat-block ul{margin:0;padding-left:16px;font-size:.85rem;color:var(--mute);line-height:1.6}
+.guide-note{background:color-mix(in srgb,var(--b4) 10%,transparent);border:1px solid color-mix(in srgb,var(--b4) 30%,transparent);border-radius:6px;padding:14px 16px;font-size:.92rem;margin:14px 0}
+.guide-note p{margin:0 0 8px}.guide-note p:last-child{margin:0}
+.guide-note ul{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--mute);line-height:1.65}
 .card-ai{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .ai-sigs{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:12px 0 0}
 @media(max-width:560px){.ai-sigs{grid-template-columns:1fr}}
@@ -109,7 +130,6 @@ a{color:var(--accent)}
     <div class="sitenav-links">
       <a href="theory.html">What is Dead Internet Theory?</a>
       <a href="checker.html" class="active">Bot Checker</a>
-      <a href="guide.html">How to read the Bot Checker results</a>
       <a href="explorer.html">Signal Explorer</a>
       <a href="game.html">Game: Can you spot the bot?</a>
     </div>
@@ -138,7 +158,64 @@ a{color:var(--accent)}
     <p class="mute">The result is a level of evidence, not a verdict. It measures how much the account looks like the declared bots of the study, which are mostly scheduled feed accounts (news, weather, alerts). It cannot see AI-driven or fake-person accounts that behave like people and do not say what they are. An ordinary account can also look like a bot (for example one that posts only links on a schedule). Never use the result to accuse a person.</p>
     <p class="mute">Below the bot score, the page also checks the posts for 5 AI-writing signals using simple text rules (always free). An optional &ldquo;Run AI analysis&rdquo; button checks 3 more signals that require judgment; it uses an Anthropic API key that you supply. That key is sent only to Anthropic&rsquo;s API and is stored only in your browser.</p>
   </details>
-  
+
+  <div class="guide-section">
+    <h2>The score</h2>
+    <p>The score goes from <strong>0 to 100</strong>. It shows how similar an account's behaviour is to a group of 598 Bluesky accounts that openly call themselves bots — compared with 581 ordinary accounts. The higher the score, the more the account looks like those declared bots.</p>
+    <p>The comparison group consists mostly of <em>scheduled feed accounts</em>: accounts that automatically post news headlines, sports results, weather updates, and similar content on a fixed timetable.</p>
+    <div class="scale-bar"></div>
+    <div class="scale-ends"><span>0 — looks like ordinary accounts</span><span>100 — looks like declared bots</span></div>
+
+    <h2>The seven result bands</h2>
+    <p>The score is grouped into seven bands, each corresponding to how much the evidence tilts towards bots or ordinary accounts.</p>
+    <div class="band-list">
+      <div class="band-row"><div class="band-dot" style="background:var(--b0)"></div><div><div class="band-label">No sign of scheduled automation</div><div class="band-desc">The account's behaviour matches the ordinary accounts on almost every measure.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b1)"></div><div><div class="band-label">Little sign of scheduled automation</div><div class="band-desc">Mostly looks like the ordinary group, with a few measurements leaning bot-like.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b2)"></div><div><div class="band-label">Slightly more like ordinary accounts</div><div class="band-desc">A mixed picture that leans towards ordinary, but not by a wide margin.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b3)"></div><div><div class="band-label">Unclear</div><div class="band-desc">The measurements do not clearly separate this account from either group.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b4)"></div><div><div class="band-label">Some sign of automation</div><div class="band-desc">More measurements point towards the declared bots, but the evidence is not decisive.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b5)"></div><div><div class="band-label">Strong sign of automation</div><div class="band-desc">The account looks very similar to the declared bots across most categories.</div></div></div>
+      <div class="band-row"><div class="band-dot" style="background:var(--b6)"></div><div><div class="band-label">Very strong sign of automation</div><div class="band-desc">The account matches the declared bots in almost every measurement.</div></div></div>
+    </div>
+
+    <h2>Four categories of signals</h2>
+    <p>The 37 measurements are grouped into four categories. Each gets its own mini-scale so you can see which aspects of the account look bot-like and which look ordinary.</p>
+    <div class="gcat-grid">
+      <div class="gcat-block">
+        <div class="gcat-block-name">Profile</div>
+        <p class="gcat-block-desc">Basic facts about the account itself — how it was set up and what it looks like before you read any posts.</p>
+        <ul><li>Followers and accounts followed</li><li>Display name and banner image</li><li>Digits in the handle</li></ul>
+      </div>
+      <div class="gcat-block">
+        <div class="gcat-block-name">Timing</div>
+        <p class="gcat-block-desc">When and how often the account posts — the rhythm that separates a scheduler from a person typing in real time.</p>
+        <ul><li>Posts per day since creation</li><li>Regularity of gaps between posts</li><li>Posts clustering at the same minute or second of the hour</li></ul>
+      </div>
+      <div class="gcat-block">
+        <div class="gcat-block-name">Content</div>
+        <p class="gcat-block-desc">What the posts actually say — looking for the repetition and template-like structure common in automated feeds.</p>
+        <ul><li>Similarity of posts to each other</li><li>Share of reposts, replies, links, and images</li><li>Post length, word variety, near-duplicate posts</li></ul>
+      </div>
+      <div class="gcat-block">
+        <div class="gcat-block-name">Social graph</div>
+        <p class="gcat-block-desc">Who follows the account — bot farms often attract other bots, and their follower base looks different from ordinary accounts.</p>
+        <ul><li>Followers with empty or no-avatar profiles</li><li>Followers labelled as bots</li><li>Age and clustering of follower accounts</li></ul>
+      </div>
+    </div>
+
+    <h2>What this tool cannot tell you</h2>
+    <p>The declared bots used to train the checker mostly post automatically on a schedule — news, alerts, weather. It is <em>not</em> a general-purpose fake-account detector.</p>
+    <div class="guide-note">
+      <p><strong>A low score does not mean the account is a real person.</strong> A fake-person account with a natural posting rhythm, varied content, and genuine-looking followers can score very low.</p>
+      <p><strong>A high score does not mean the account is a bot.</strong> Some ordinary accounts post on a strict schedule and can look very similar to declared feed bots.</p>
+      <ul>
+        <li>Use the reverse image search on the profile picture alongside the score.</li>
+        <li>Read a few posts and judge the content yourself.</li>
+        <li>Treat the score as one piece of evidence, not a final verdict.</li>
+        <li>Never use this result to publicly accuse a person of running a bot.</li>
+      </ul>
+    </div>
+  </div>
 </main>
 <script src="theme.js"></script>
 <script type="module" src="app.js"></script>
