@@ -43,14 +43,13 @@ h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
 .signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 /* card */
 .sig-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:border-color .15s}
-.sig-card:hover,.sig-card.open{border-color:var(--accent)}
-.sig-card-top{display:flex;align-items:flex-start;gap:10px}
-.sig-disc-bar-wrap{flex:0 0 48px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:2px}
-.sig-disc-label{font-size:.65rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.sig-disc-bar{width:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
-.sig-disc-fill{position:absolute;bottom:0;left:0;right:0;border-radius:4px}
-.sig-name{font-weight:600;font-size:.92rem;margin:0 0 2px;line-height:1.3}
-.sig-group-tag{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.sig-card:hover,.sig-card.open{border-color:var(--ink)}
+.sig-card-header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sig-name{font-weight:600;font-size:.92rem;margin:0;line-height:1.3}
+.sig-disc-pct{font-size:.75rem;font-weight:600;color:var(--mute);flex-shrink:0}
+.sig-group-tag{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.sig-disc-row{height:3px;background:var(--line);border-radius:2px;margin-bottom:14px}
+.sig-disc-fill{height:100%;border-radius:2px;background:var(--accent);opacity:.45}
 /* box plots */
 .boxplots{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .bp-row{display:flex;align-items:center;gap:8px;font-size:.78rem}
@@ -95,7 +94,7 @@ h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
 </nav>
 <main>
   <h1>Signal Explorer</h1>
-  <p class="sub">How each of the 37 signals compares between <span style="color:var(--bot);font-weight:600">declared bots</span> and <span style="color:var(--human);font-weight:600">ordinary accounts</span> in the study. Each chart shows the 5th–95th percentile range (thin line), interquartile range (box), and median (bar). Click a card for exact numbers.</p>
+  <p class="sub">Each chart compares <span style="color:var(--bot);font-weight:600">declared bots</span> and <span style="color:var(--human);font-weight:600">ordinary accounts</span> — 5th–95th range, interquartile box, and median. Click a card for exact numbers.</p>
 
   <div class="legend">
     <span><span class="legend-dot" style="background:var(--bot)"></span>Declared bots (n=<span id="n-bots">…</span>)</span>
@@ -150,21 +149,14 @@ fetch("explorer_data.json").then(r => r.json()).then(data => {
     const gMin = Math.min(bMin, cMin), gMax = Math.max(bMax, cMax);
 
     const discPct = (sig.disc * 100).toFixed(0);
-    const discH   = Math.max(4, sig.disc * 60);  // bar height 0–60px
 
     return `<div class="sig-card" data-sig="${sig.sig}" data-group="${sig.group}">
-      <div class="sig-card-top">
-        <div class="sig-disc-bar-wrap">
-          <div class="sig-disc-bar" style="height:60px">
-            <div class="sig-disc-fill" style="height:${discH}px;background:var(--accent);opacity:.5"></div>
-          </div>
-          <div class="sig-disc-label">${discPct}%</div>
-        </div>
-        <div>
-          <div class="sig-name">${sig.label}</div>
-          <div class="sig-group-tag">${GROUP_LABELS[sig.group]}</div>
-        </div>
+      <div class="sig-card-header">
+        <div class="sig-name">${sig.label}</div>
+        <div class="sig-disc-pct">${discPct}%</div>
       </div>
+      <div class="sig-group-tag">${GROUP_LABELS[sig.group]}</div>
+      <div class="sig-disc-row"><div class="sig-disc-fill" style="width:${discPct}%"></div></div>
       <div class="boxplots">
         <div class="bp-row">
           <div class="bp-row-label" style="color:var(--bot)">Bots</div>

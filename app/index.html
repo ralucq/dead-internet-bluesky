@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t)})();</script>
 <title>Is Anyone There? Bluesky bot detection</title>
-<meta name="description" content="A research tool for detecting bot-like accounts on Bluesky. Part of a master's thesis on the What is Dead Internet Theory?.">
+<meta name="description" content="A master's thesis project investigating automated accounts on Bluesky and whether they support the claims of Dead Internet Theory.">
 <style>
 .sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
@@ -24,28 +24,21 @@
 .theme-toggle:hover{color:var(--ink);border-color:var(--mute)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1300px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 24px}
-h2{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:40px 0 14px;padding-top:4px;border-top:1px solid var(--line)}
+main{max-width:1300px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 12px;font-weight:800}
 p{margin:0 0 14px}
 a{color:var(--accent)}
-.lead{font-size:1.1rem;color:var(--mute);margin:0 0 44px;line-height:1.65}
-/* two-col layout */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:4px}
-@media(max-width:680px){.cols{grid-template-columns:1fr}}
-/* tool cards */
-.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+/* hero */
+.hero{margin-bottom:48px;max-width:640px}
+.hero-sub{font-size:1.05rem;color:var(--mute);line-height:1.6;margin:0}
+/* tool grid */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:680px){.tool-grid{grid-template-columns:1fr}}
-.tool-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
-.tool-card-title{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0}
-.tool-card-desc{font-size:.93rem;color:var(--mute);margin:0;line-height:1.6;flex:1}
-.tool-btn{display:inline-block;background:var(--accent);color:var(--card);text-decoration:none;font-weight:600;padding:10px 20px;border-radius:6px;font-size:.9rem;align-self:flex-start}
-.tool-btn:hover{opacity:.9}
-/* theory link */
-.theory-link{display:inline-block;margin-top:10px;font-size:.9rem;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
-.theory-link:hover{border-bottom-color:var(--accent)}
-footer{color:var(--mute);font-size:.85rem;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tool-card:hover{border-color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.tool-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.tool-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
+.tool-desc{font-size:.9rem;color:var(--mute);margin:4px 0 0;line-height:1.6;flex:1}
 </style>
 </head>
 <body>
@@ -63,28 +56,33 @@ footer{color:var(--mute);font-size:.85rem;margin-top:40px;border-top:1px solid v
   </div>
 </nav>
 <main>
-  <h1>Is Anyone There?</h1>
-  <p class="lead">A master's thesis project investigating how much of Bluesky's activity comes from automated accounts — and whether the claims of What is Dead Internet Theory? hold up to measurement.</p>
-
-  <h2>Why this topic</h2>
-  <p>The question of how much online activity is genuinely human has become harder to ignore as AI-generated content grows. I wanted to approach it empirically rather than speculatively — to build a tool that makes actual measurements instead of relying on intuition or anecdote. What is Dead Internet Theory? is easy to dismiss as a conspiracy theory, but the underlying concern — that bots distort what we see and how we interact online — is worth taking seriously.</p>
-  <a href="theory.html" class="theory-link">Read more about What is Dead Internet Theory? →</a>
-
-  <h2>Explore the project</h2>
-  <div class="tool-grid">
-    <div class="tool-card">
-      <p class="tool-card-title">Bot Checker</p>
-      <p class="tool-card-desc">Enter any Bluesky handle and see how it compares against 598 declared bots and 581 ordinary accounts. The checker measures 37 behavioural signals across timing, content, profile, and social graph — and runs entirely in your browser.</p>
-      <a href="checker.html" class="tool-btn">Open Bot Checker</a>
-    </div>
-    <div class="tool-card">
-      <p class="tool-card-title">Game: Can you spot the bot?</p>
-      <p class="tool-card-desc">A Bluesky profile is shown. Is it a bot or a real person? Make your guess, then see what the algorithm thinks. A good way to build intuition for what automated accounts actually look like.</p>
-      <a href="game.html" class="tool-btn">Play the game</a>
-    </div>
+  <div class="hero">
+    <h1>Is Anyone There?</h1>
+    <p class="hero-sub">A master's thesis project investigating automated accounts on Bluesky — measuring behavioural signals, training a detection model, and asking whether the claims of Dead Internet Theory hold up.</p>
   </div>
 
-  
+  <div class="tool-grid">
+    <a href="checker.html" class="tool-card">
+      <div class="tool-tag">Bot Checker</div>
+      <div class="tool-title">Score any Bluesky account</div>
+      <p class="tool-desc">Enter a handle. 37 behavioural signals measured in your browser — timing, content, profile, and social graph — and a 0–100 bot-likeness score with a full breakdown.</p>
+    </a>
+    <a href="game.html" class="tool-card">
+      <div class="tool-tag">Game</div>
+      <div class="tool-title">Can you spot the bot?</div>
+      <p class="tool-desc">A Bluesky account is shown at random. Guess whether it's a bot before the algorithm does and see if you agree. Surprising results guaranteed.</p>
+    </a>
+    <a href="explorer.html" class="tool-card">
+      <div class="tool-tag">Signal Explorer</div>
+      <div class="tool-title">How each signal separates bots from people</div>
+      <p class="tool-desc">Percentile charts for all 37 signals, comparing the 598 declared bots and 581 ordinary accounts in the study. Sortable and searchable.</p>
+    </a>
+    <a href="theory.html" class="tool-card">
+      <div class="tool-tag">Background</div>
+      <div class="tool-title">What is Dead Internet Theory?</div>
+      <p class="tool-desc">Where the theory comes from, what it claims, and what this study's data says about it.</p>
+    </a>
+  </div>
 </main>
 <script src="theme.js"></script>
 </body>
