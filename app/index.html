@@ -7,7 +7,7 @@
 <title>Is Anyone There? Bluesky bot detection</title>
 <meta name="description" content="A master's thesis project investigating automated accounts on Bluesky and whether they support the claims of Dead Internet Theory.">
 <style>
-.sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
 .sitenav-brand{font-weight:700;color:var(--ink);text-decoration:none;padding:13px 20px 13px 0;white-space:nowrap;font-size:1.05rem}
 .sitenav-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}.sitenav-links::-webkit-scrollbar{display:none}
@@ -64,25 +64,25 @@ a{color:var(--accent)}
   </div>
 
   <div class="tool-grid">
-    <a href="checker.html" class="tool-card">
+    <a href="checker.html" class="tool-card" style="border-top:3px solid var(--b5)">
       <div class="tool-tag">Bot Checker</div>
       <div class="tool-title">Score any Bluesky account</div>
       <p class="tool-desc">Enter a handle. 37 behavioural signals measured in your browser — timing, content, profile, and social graph — and a 0–100 bot-likeness score with a full breakdown.</p>
       <div class="tool-arrow">→</div>
     </a>
-    <a href="game.html" class="tool-card">
+    <a href="game.html" class="tool-card" style="border-top:3px solid var(--b3)">
       <div class="tool-tag">Game</div>
       <div class="tool-title">Can you spot the bot?</div>
       <p class="tool-desc">A Bluesky account is shown at random. Guess whether it's a bot before the algorithm does and see if you agree. Surprising results guaranteed.</p>
       <div class="tool-arrow">→</div>
     </a>
-    <a href="explorer.html" class="tool-card">
+    <a href="explorer.html" class="tool-card" style="border-top:3px solid var(--b1)">
       <div class="tool-tag">Signal Explorer</div>
       <div class="tool-title">How each signal separates bots from people</div>
       <p class="tool-desc">Percentile charts for all 37 signals, comparing the 598 declared bots and 581 ordinary accounts in the study. Sortable and searchable.</p>
       <div class="tool-arrow">→</div>
     </a>
-    <a href="theory.html" class="tool-card">
+    <a href="theory.html" class="tool-card" style="border-top:3px solid var(--mute)">
       <div class="tool-tag">Background</div>
       <div class="tool-title">What is Dead Internet Theory?</div>
       <p class="tool-desc">Where the theory comes from, what it claims, and what this study's data says about it.</p>

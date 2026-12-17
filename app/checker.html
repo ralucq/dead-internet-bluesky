@@ -7,7 +7,7 @@
 <title>Bot Checker · Is Anyone There?</title>
 <meta name="description" content="Compares a Bluesky account with declared bots and ordinary accounts. Part of a master's thesis on the What is Dead Internet Theory?.">
 <style>
-.sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
 .sitenav-brand{font-weight:700;color:var(--ink);text-decoration:none;padding:13px 20px 13px 0;white-space:nowrap;font-size:1.05rem}
 .sitenav-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}.sitenav-links::-webkit-scrollbar{display:none}
@@ -24,13 +24,25 @@
 .theme-toggle:hover{color:var(--ink);border-color:var(--mute)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1300px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 24px}
-form{display:flex;gap:8px;flex-wrap:wrap}
-input{flex:1 1 260px;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-button{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:6px;background:var(--accent);color:var(--card);cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
+main{max-width:1300px;margin:0 auto;padding:0 16px 64px}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 10px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px;font-size:1rem}
+/* Centered search hero */
+.checker-hero{max-width:580px;margin:56px auto 0;text-align:center}
+/* Search bar */
+form#f{display:flex;gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);transition:border-color .15s;margin-bottom:0}
+form#f:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(128,128,128,.12)}
+#h{flex:1;border:none;background:transparent;font:inherit;font-size:1rem;padding:15px 20px;outline:none;color:var(--ink);min-width:0}
+#h::placeholder{color:var(--mute)}
+#go{padding:15px 26px;border:none;border-left:1.5px solid var(--line);background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;flex-shrink:0;white-space:nowrap;transition:opacity .15s}
+#go:hover{opacity:.85}
+#go:disabled{opacity:.5;cursor:wait}
+/* Example handles */
+.example-row{margin-top:12px;font-size:.82rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.ex-handle{background:none;border:1px solid var(--line);border-radius:5px;padding:3px 10px;font:inherit;font-size:.8rem;color:var(--mute);cursor:pointer;transition:border-color .15s,color .15s}
+.ex-handle:hover{color:var(--ink);border-color:var(--mute)}
+/* Results area */
+#out{max-width:1300px;margin:36px auto 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:18px;overflow:hidden;display:grid;grid-template-columns:1fr}
 @media(min-width:800px){.card{grid-template-columns:380px 1fr}}
 .card-col{padding:20px}
@@ -105,12 +117,20 @@ a{color:var(--accent)}
   </div>
 </nav>
 <main>
-  <h1>Bot Checker</h1>
-  <p class="sub">Enter a Bluesky handle to score it against 598 declared bots and 581 ordinary accounts from the study.</p>
-  <form id="f">
-    <input id="h" placeholder="name.bsky.social" autocomplete="off" spellcheck="false" aria-label="Bluesky handle">
-    <button id="go">Check</button>
-  </form>
+  <div class="checker-hero">
+    <h1>Bot Checker</h1>
+    <p class="sub">Enter a Bluesky handle to score it against 598 declared bots and 581 ordinary accounts.</p>
+    <form id="f">
+      <input id="h" placeholder="name.bsky.social" autocomplete="off" spellcheck="false" aria-label="Bluesky handle">
+      <button id="go">Check</button>
+    </form>
+    <div class="example-row">
+      <span>Try:</span>
+      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">astronomybot.bsky.social</button>
+      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">garfieldscreens.bsky.social</button>
+      <button class="ex-handle" onclick="document.getElementById('h').value=this.textContent;document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true}))">wmassweatherbot.bsky.social</button>
+    </div>
+  </div>
   <div id="out" aria-live="polite"></div>
   <details>
     <summary>How this works, and what it cannot tell you</summary>

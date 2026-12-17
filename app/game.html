@@ -6,7 +6,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t)})();</script>
 <title>Game: Can you spot the bot? · Is Anyone There?</title>
 <style>
-.sitenav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.sitenav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
 .sitenav-inner{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;align-items:center}
 .sitenav-brand{font-weight:700;color:var(--ink);text-decoration:none;padding:13px 20px 13px 0;white-space:nowrap;font-size:1.05rem}
 .sitenav-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}.sitenav-links::-webkit-scrollbar{display:none}
@@ -31,9 +31,10 @@ footer{color:var(--mute);font-size:.85rem;margin-top:28px}
 
 /* Game layout */
 #game-root{padding:8px 0 48px}
-.gstart,.ground,.greveal,.gend,.gloading{padding:4px 0}
-.gstart-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px}
-.gstart-h{font-size:1.7rem;margin:0 0 12px}
+.gstart{max-width:480px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px 40px;text-align:center}
+.ground,.greveal,.gend,.gloading{padding:4px 0}
+.gstart-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
+.gstart-h{font-size:2.2rem;line-height:1.15;margin:0 0 16px;font-weight:800}
 .gprogress{font-size:.82rem;color:var(--mute);margin-bottom:16px}
 .gmute{color:var(--mute)}
 .gerr{color:var(--b5)}
