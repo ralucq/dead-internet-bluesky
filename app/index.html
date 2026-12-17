@@ -24,23 +24,21 @@
 .theme-toggle:hover{color:var(--ink);border-color:var(--mute)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1300px;margin:0 auto;padding:48px 24px 80px}
-h1{font-size:2.4rem;line-height:1.15;margin:0 0 12px;font-weight:800}
+main{max-width:1300px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 10px;font-weight:700}
 p{margin:0 0 14px}
 a{color:var(--accent)}
 /* hero */
-.hero{margin-bottom:48px;max-width:640px}
-.hero-sub{font-size:1.05rem;color:var(--mute);line-height:1.6;margin:0}
+.hero{margin-bottom:32px;max-width:600px}
+.hero-sub{font-size:.95rem;color:var(--mute);line-height:1.6;margin:0}
 /* tool grid */
-.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:680px){.tool-grid{grid-template-columns:1fr}}
-.tool-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
-.tool-card:hover{border-color:var(--ink);box-shadow:0 4px 20px rgba(0,0,0,.12);transform:translateY(-2px)}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tool-card:hover{border-color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .tool-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-.tool-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
-.tool-desc{font-size:.9rem;color:var(--mute);margin:4px 0 0;line-height:1.6;flex:1}
-.tool-arrow{font-size:1.1rem;color:var(--mute);margin-top:12px;transition:transform .15s;align-self:flex-end}
-.tool-card:hover .tool-arrow{transform:translateX(4px);color:var(--ink)}
+.tool-title{font-size:1rem;font-weight:700;color:var(--ink);margin:0;line-height:1.35}
+.tool-desc{font-size:.88rem;color:var(--mute);margin:2px 0 0;line-height:1.55;flex:1}
 </style>
 </head>
 <body>
@@ -63,29 +61,25 @@ a{color:var(--accent)}
   </div>
 
   <div class="tool-grid">
-    <a href="checker.html" class="tool-card" style="border-top:3px solid var(--b5)">
+    <a href="checker.html" class="tool-card">
       <div class="tool-tag">Bot Checker</div>
       <div class="tool-title">Score any Bluesky account</div>
       <p class="tool-desc">Enter a handle. 37 behavioural signals measured in your browser — timing, content, profile, and social graph — and a 0–100 bot-likeness score with a full breakdown.</p>
-      <div class="tool-arrow">→</div>
     </a>
-    <a href="game.html" class="tool-card" style="border-top:3px solid var(--b3)">
+    <a href="game.html" class="tool-card">
       <div class="tool-tag">Game</div>
       <div class="tool-title">Can you spot the bot?</div>
-      <p class="tool-desc">A Bluesky account is shown at random. Guess whether it's a bot before the algorithm does and see if you agree. Surprising results guaranteed.</p>
-      <div class="tool-arrow">→</div>
+      <p class="tool-desc">A Bluesky account is shown at random. Guess whether it's a bot before the algorithm does and see if you agree.</p>
     </a>
-    <a href="explorer.html" class="tool-card" style="border-top:3px solid var(--b1)">
+    <a href="explorer.html" class="tool-card">
       <div class="tool-tag">Signal Explorer</div>
       <div class="tool-title">How each signal separates bots from people</div>
-      <p class="tool-desc">Percentile charts for all 37 signals, comparing the 598 declared bots and 581 ordinary accounts in the study. Sortable and searchable.</p>
-      <div class="tool-arrow">→</div>
+      <p class="tool-desc">Percentile charts for all 37 signals, comparing the 598 declared bots and 581 ordinary accounts. Sortable and searchable.</p>
     </a>
-    <a href="theory.html" class="tool-card" style="border-top:3px solid var(--mute)">
+    <a href="theory.html" class="tool-card">
       <div class="tool-tag">Background</div>
       <div class="tool-title">What is Dead Internet Theory?</div>
-      <p class="tool-desc">Where the theory comes from, what it claims, and what this study's data says about it.</p>
-      <div class="tool-arrow">→</div>
+      <p class="tool-desc">Where the theory comes from, what it claims, and what the data says about it.</p>
     </a>
   </div>
 </main>
